@@ -1,0 +1,5 @@
+package com.neiba.tech.data.enums;
+
+public enum ORDER_STATUS {
+    CREATED,ACCEPTED,PREPARED,PICKUP,ONGOING,DELIVERED,CANCEL,ANY_PROBLEM
+}

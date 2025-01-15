@@ -1,0 +1,100 @@
+.contentNameCreate {
+  margin-top: 4em;
+  text-align: center;
+
+  h4 {
+    color: #383440;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 2em;
+    text-align: center;
+  }
+
+  h5 {
+    color: #383440;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+  }
+}
+
+label {
+  color: #383440 !important;
+  font-style: normal;
+  font-weight: 600;
+  text-align: left;
+  line-height: normal;
+}
+.form-padding {
+  padding: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.ant-btn-primary {
+  border-radius: 24px;
+  background: #ff7c41;
+  border: none;
+}
+
+.flex-right {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+
+  .w-full {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  margin: 3em 0em;
+}
+
+.step-title {
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+:host ::ng-deep .avatar-uploader2 > .ant-upload {
+  width: 150px;
+  height: 150px;
+  background-color: white;
+  text-align: center;
+  border-radius: 8px;
+  padding: 40px;
+  border: 3px dashed #ff7c41;
+}
+
+.miniImg {
+  width: 8em;
+  height: 8em;
+  margin: auto;
+}
+
+.groupBtn {
+  display: flex;
+  justify-content: space-around;
+}
+
+@media (max-width: 592px) {
+  .form-padding {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+}

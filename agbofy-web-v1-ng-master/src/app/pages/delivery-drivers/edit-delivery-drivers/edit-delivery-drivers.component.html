@@ -1,0 +1,113 @@
+<app-simple-back-navigation
+  [haveTitle]="true"
+  [titleText]="'Editer un livreur'"
+></app-simple-back-navigation>
+
+<div class="card">
+  <form [formGroup]="form" class="contentInfo">
+    <nz-row [nzGutter]="24">
+      <nz-col nzSpan="24" [nzXs]="24" [nzMd]="12">
+        <nz-form-item>
+          <nz-form-control nzErrorTip="Veuillez saisir le nom du livreur">
+            <nz-form-label class="label" nzRequired>Nom</nz-form-label>
+            <nz-input-group class="" style="margin-top: 0.5rem">
+            </nz-input-group>
+            <input
+              nz-input
+              formControlName="lastName"
+              class="form-input"
+              type="text"
+            /> </nz-form-control
+        ></nz-form-item>
+      </nz-col>
+
+      <nz-col nzSpan="24" [nzXs]="24" [nzMd]="12">
+        <nz-form-item>
+          <nz-form-control nzErrorTip="Veuillez saisir le prénom du livreur">
+            <nz-form-label class="label" nzRequired>Prenom</nz-form-label>
+            <nz-input-group class="" style="margin-top: 0.5rem">
+            </nz-input-group>
+            <input
+              nz-input
+              formControlName="firstName"
+              class="form-input"
+              type="text"
+            /> </nz-form-control
+        ></nz-form-item>
+      </nz-col>
+
+      <nz-col nzSpan="24" [nzXs]="24" [nzMd]="12">
+        <nz-form-item>
+          <nz-form-control nzErrorTip="Veuillez saisir le contact du livreur">
+            <nz-form-label class="label" nzRequired>Contact</nz-form-label>
+            <nz-input-group class="" style="margin-top: 0.5rem">
+            </nz-input-group>
+            <input
+              nz-input
+              formControlName="phone"
+              class="form-input"
+              type="text"
+            /> </nz-form-control
+        ></nz-form-item>
+      </nz-col>
+      <nz-col nzSpan="24" [nzXs]="24" [nzMd]="12">
+        <nz-form-item>
+          <nz-form-control nzErrorTip="Veuillez saisir le mail du livreur">
+            <nz-form-label class="label">Email</nz-form-label>
+            <nz-input-group class="" style="margin-top: 0.5rem">
+            </nz-input-group>
+            <input
+              nz-input
+              formControlName="email"
+              class="form-input"
+              type="email"
+            /> </nz-form-control
+        ></nz-form-item>
+      </nz-col>
+      <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+        <nz-form-item>
+          <nz-form-control nzErrorTip="Veuillez saisir le genre du livreur">
+            <nz-form-label class="label">Genre</nz-form-label>
+            <nz-input-group class="" style="margin-top: 0.5rem">
+            </nz-input-group>
+            <nz-select
+              nzShowSearch
+              nzAllowClear
+              nzPlaceHolder="Choisir le genre"
+              formControlName="gender"
+            >
+              <nz-option nzLabel="Masculin" nzValue="MALE"></nz-option>
+              <nz-option nzLabel="Feminin" nzValue="FEMALE"></nz-option>
+            </nz-select> </nz-form-control
+        ></nz-form-item>
+      </nz-col>
+    </nz-row>
+  </form>
+
+  <div class="actionsBtn">
+    <button
+      class="next"
+      nz-button
+      nzType="default"
+      (click)="goBack()"
+      [disabled]="isLoading"
+      [nzLoading]="isLoading"
+    >
+      Annuler
+    </button>
+    <button
+      class="send"
+      nz-button
+      nzType="primary"
+      [disabled]="form.invalid || isLoading"
+      [nzLoading]="isLoading"
+      (click)="onSubmit()"
+    >
+      Envoyer
+    </button>
+  </div>
+</div>
+
+<ng-template #uploadImage>
+  <img src="/assets/images/Image.svg" alt="image-upload" />
+</ng-template>

@@ -1,0 +1,78 @@
+<div class="contentNavBar">
+  <div class="groupTag">
+    <button
+      class="btn-plus"
+      nz-button
+      nzType="primary"
+      nzShape="circle"
+      (click)="goCreate()"
+    >
+      <i nz-icon nzType="plus" nzTheme="outline"></i>
+    </button>
+
+    <button
+      [ngClass]="currentCategory === '' ? 'bg' : 'bgOutline'"
+      nz-button
+      nzType="default"
+      nzShape="round"
+      (click)="filterByCategory('')"
+    >
+      Tous les produits
+    </button>
+
+    <button
+      [ngClass]="currentCategory === item.id ? 'bg' : 'bgOutline'"
+      nz-button
+      nzType="default"
+      nzShape="round"
+      *ngFor="let item of categories"
+      (click)="filterByCategory(item)"
+    >
+      {{ item.name.fr }}
+    </button>
+  </div>
+  <div class="goupbtns">
+    <div class="inputs">
+      <input
+        class="p-1"
+        type="search"
+        [(ngModel)]="search"
+        (ngModelChange)="changeSearch($event)"
+        placeholder="Rechercher"
+      />
+      <img class="search" src="/assets/icons/Search.svg" alt="" />
+    </div>
+
+    <div
+      [ngClass]="
+        activeMode === 'LIST'
+          ? 'active-mode cursor-pointer icon-toggle'
+          : 'inactive-mode cursor-pointer icon-toggle'
+      "
+      (click)="onToggleViewMode('LIST')"
+    >
+      <span nz-icon nzType="ordered-list" nzTheme="outline"></span>
+    </div>
+    <div
+      [ngClass]="
+        activeMode === 'GRID'
+          ? 'active-mode cursor-pointer icon-toggle'
+          : 'inactive-mode cursor-pointer icon-toggle'
+      "
+      (click)="onToggleViewMode('GRID')"
+    >
+      <span nz-icon nzType="appstore" nzTheme="outline"></span>
+    </div>
+    <div
+      *ngIf="showDeviceButton"
+      [ngClass]="
+        visibleDevice
+          ? 'active-mode cursor-pointer icon-toggle'
+          : 'inactive-mode cursor-pointer icon-toggle'
+      "
+      (click)="showDevice()"
+    >
+      <span nz-icon nzType="mobile" nzTheme="outline"></span>
+    </div>
+  </div>
+</div>

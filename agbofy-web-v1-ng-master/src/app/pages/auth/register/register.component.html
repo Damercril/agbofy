@@ -1,0 +1,114 @@
+<div class="loginUi">
+  <div class="contentLogin">
+    <h3 class="title">Inscription Agbofy</h3>
+    <p class="subtile">
+      👋 Bienvenue chez Agbofy ! <br />
+      Créez un compte pour accéder à toutes nos fonctionnalités incroyables.
+    </p>
+    <div class="formGroup">
+      <form
+        nz-form
+        class="login-form"
+        [formGroup]="form"
+        (ngSubmit)="onSubmit()"
+      >
+        <nz-row [nzGutter]="24">
+          <nz-col [nzMd]="12" [nzXs]="24" [nzLg]="12">
+            <nz-form-item>
+              <nz-form-control nzErrorTip="Entrer votre nom">
+                <nz-input-group class="inputs" nzPrefixIcon="user">
+                  <input
+                    type="text"
+                    nz-input
+                    formControlName="name"
+                    placeholder="Entrer votre nom"
+                  />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+          </nz-col>
+
+          <nz-col [nzMd]="12" [nzXs]="24" [nzLg]="12">
+            <nz-form-item>
+              <nz-form-control nzErrorTip="Entrer votre numero svp">
+                <nz-input-group class="inputs" nzPrefixIcon="phone">
+                  <input
+                    type="number"
+                    nz-input
+                    formControlName="phone"
+                    placeholder="téléphone"
+                  />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+          </nz-col>
+
+          <nz-col [nzMd]="24" [nzXs]="24" [nzLg]="24">
+            <nz-form-item>
+              <nz-form-control nzErrorTip="Entrer votre email">
+                <nz-input-group class="inputs" nzPrefixIcon="mail">
+                  <input
+                    type="email"
+                    nz-input
+                    formControlName="email"
+                    placeholder="Entrer votre email"
+                  />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+          </nz-col>
+
+          <nz-col [nzMd]="12" [nzXs]="12" [nzLg]="12">
+            <nz-form-item>
+              <nz-form-control nzErrorTip="Entrer le mot de passe">
+                <nz-input-group class="inputs" nzPrefixIcon="lock">
+                  <input
+                    [type]="passwordFieldType"
+                    nz-input
+                    formControlName="password"
+                    placeholder="Mot de passe"
+                  />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+          </nz-col>
+
+          <nz-col [nzMd]="12" [nzXs]="12" [nzLg]="12">
+            <nz-form-item>
+              <nz-form-control nzErrorTip="Confirmer le mot de passe">
+                <nz-input-group class="inputs" nzPrefixIcon="lock">
+                  <input
+                    [type]="passwordFieldType"
+                    nz-input
+                    formControlName="confirmPassword"
+                    placeholder="Confirmer mot de passe"
+                  />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+          </nz-col>
+        </nz-row>
+
+        <button
+          nz-button
+          class="login-form-button login-form-margin"
+          [nzType]="'primary'"
+          [disabled]="form.invalid"
+          [nzLoading]="isLoading"
+        >
+          Inscription
+        </button>
+        <nz-divider nzText="Ou"></nz-divider>
+        <button
+          nz-button
+          class="comptes login-form-margin"
+          [nzType]="'primary'"
+          (click)="goLogin()"
+          [nzLoading]="isLoading"
+        >
+          Connexion
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

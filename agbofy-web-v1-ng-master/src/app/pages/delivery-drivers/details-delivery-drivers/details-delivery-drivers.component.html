@@ -1,0 +1,73 @@
+<app-simple-back-navigation
+  [haveTitle]="false"
+  [haveRemoveButton]="true"
+  (removeButtonPressed)="onDelete()"
+></app-simple-back-navigation>
+
+<div class="grid-container">
+  <div class="grid-item profile-data">
+    <div class="top">
+      <div class="active_button_container" *ngIf="deliveryMan.isActive">
+        <span class="active_button">Compte Actif</span>
+      </div>
+    </div>
+
+    <div class="avatar-container" style="position: relative">
+      <div
+        class="avatar"
+        [ngStyle]="{
+          'background-image': 'url(' + pictureUrl + ')'
+        }"
+        appFullscreen
+      ></div>
+      <!-- <app-file-upload-button
+        [haveText]="false"
+        (fileSelected)="onFileSelected($event)"
+        [icon]="isLoading ? 'loading' : 'camera'"
+      ></app-file-upload-button> -->
+    </div>
+
+    <div class="cols">
+      <div class="col-item active">
+        <b>Contact du livreur</b>
+        <div>{{ deliveryMan.phone }}</div>
+      </div>
+      <div class="col-item">
+        <b>Nom du livreur</b>
+        <div>{{ deliveryMan.lastName }}</div>
+      </div>
+      <div class="col-item">
+        <b>Prénom du livreur</b>
+        <div>{{ deliveryMan.firstName ? deliveryMan.firstName : "" }}</div>
+      </div>
+      <div class="col-item">
+        <b>Genre</b>
+        <div>{{ deliveryMan.gender | gender }}</div>
+      </div>
+      <div class="col-item">
+        <b>Email du livreur</b>
+        <div>{{ deliveryMan.email ? deliveryMan.email : "" }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid-item right-data">
+    <div class="grids">
+      <div class="grid-item">
+        <div class="stats">{{ totalDeliveryDelivered }}</div>
+        <label>Livraisons effectuées</label>
+      </div>
+      <div class="grid-item">
+        <div class="stats">{{ totalDeliveryProgress }}</div>
+        <label>Livraisons en attente</label>
+      </div>
+    </div>
+
+    <div class="w-full">
+      <div class="title">Livraisons éffectuées</div>
+      <div class="content-table p-1">
+        <app-delivery-man-orders-filter></app-delivery-man-orders-filter>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Your existing content goes here -->

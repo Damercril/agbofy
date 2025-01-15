@@ -1,0 +1,469 @@
+<div class="d-flex flex items-end jc-end gap-1rem mb-1">
+  <button
+    nz-button
+    nzType="primary"
+    class="primary-btn"
+    (click)="onDeleteShop()"
+    [disabled]="loadingDeleteShopBtn"
+    nzDanger
+  >
+    <span nz-icon nzType="delete" nzTheme="outline"></span>
+    Supprimer la boutique
+  </button>
+</div>
+
+<div class="card mb-1 cursor-pointer" (click)="goMerchandProfile()">
+  <div class="flex items-center gap-1rem">
+    <div class="icon-container">
+      <span nz-icon nzType="user" nzTheme="outline"></span>
+    </div>
+    <div>Consulter les détails du compte marchand</div>
+  </div>
+</div>
+
+<form [formGroup]="form" class="contentParams">
+  <div class="contentModif">
+    <div class="slider">
+      <app-slider [images]="images"></app-slider>
+    </div>
+
+    <div class="config">
+      <h4 style="font-weight: bold">Information principal</h4>
+
+      <div class="splashColor">
+        <div class="splash-text">Ecran de démarrage</div>
+
+        <div class="upload">
+          <nz-upload
+            nzListType="picture-card"
+            [(nzFileList)]="fileList"
+            [nzShowButton]="fileList.length < 1"
+            [nzPreview]="handlePreview"
+            [nzAccept]="'.jpg, .jpeg, .png'"
+            (nzChange)="handleImageChange($event)"
+          >
+            <div>
+              <span
+                nz-icon
+                nzType="upload"
+                nzTheme="outline"
+                class="upload-icon"
+              ></span>
+            </div>
+          </nz-upload>
+          <nz-modal
+            [nzVisible]="previewVisible"
+            [nzContent]="modalContent"
+            [nzFooter]="null"
+            (nzOnCancel)="previewVisible = false"
+          >
+            <ng-template #modalContent>
+              <img [src]="previewImage" [ngStyle]="{ width: '100%' }" />
+              <!-- Utilisez le bon nom de variable ici -->
+            </ng-template>
+          </nz-modal>
+        </div>
+      </div>
+
+      <nz-divider nzText="Configuration couleurs"></nz-divider>
+
+      <div class="colors-settings grid-cols-2">
+        <app-simple-color-picker
+          (interfaceColorChange)="onSplashScreenBackgroundColorChange($event)"
+          [label]="'Couleur de fond de  l\'écran de démarrage'"
+          [selectedColor]="defaultSplashScreenSurfaceColor"
+        ></app-simple-color-picker>
+
+        <app-simple-color-picker
+          (interfaceColorChange)="onSplashScreenTextColorChange($event)"
+          [label]="'Couleur du texte de l\'écran de démarrage'"
+          [selectedColor]="defaultSplashScreenTextColor"
+        ></app-simple-color-picker>
+      </div>
+
+      <div class="changeInfo">
+        <nz-row [nzGutter]="24">
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control
+                nzErrorTip="Veuillez saisir le nom de votre boutique "
+              >
+                <nz-form-label class="label" nzRequired
+                  >Nom de la boutique</nz-form-label
+                >
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+                <input
+                  nz-input
+                  formControlName="name"
+                  placeholder="Boutique exemple"
+                  class="form-input"
+                  type="text" /></nz-form-control
+            ></nz-form-item>
+          </nz-col>
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control
+                nzErrorTip="Veuillez saisir le contact de votre boutique "
+              >
+                <nz-form-label class="label" nzRequired
+                  >Contact de la boutique</nz-form-label
+                >
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+                <input
+                  nz-input
+                  formControlName="phone"
+                  placeholder="0022599884433"
+                  class="form-input"
+                  type="text" /></nz-form-control
+            ></nz-form-item>
+          </nz-col>
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control nzErrorTip="Email non valide.">
+                <nz-form-label class="label" nzRequired
+                  >Email de la boutique</nz-form-label
+                >
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+                <input
+                  nz-input
+                  formControlName="email"
+                  class="form-input"
+                  type="text" /></nz-form-control
+            ></nz-form-item>
+          </nz-col>
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control nzErrorTip=" ">
+                <nz-form-label class="label"
+                  >Description de la boutique</nz-form-label
+                >
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+
+                <textarea
+                  nz-input
+                  placeholder=""
+                  formControlName="about"
+                  [nzAutosize]="{ minRows: 9, maxRows: 30 }"
+                  class="form-input"
+                ></textarea></nz-form-control
+            ></nz-form-item>
+          </nz-col>
+
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control>
+                <nz-form-label class="label">Langue du site</nz-form-label>
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+                <nz-select
+                  nzShowSearch
+                  nzAllowClear
+                  nzPlaceHolder="Choisir la langue"
+                >
+                  <nz-option nzLabel="Francais" nzValue="FR"></nz-option>
+                </nz-select> </nz-form-control
+            ></nz-form-item>
+          </nz-col>
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control>
+                <nz-form-label class="label">Monnaie du site</nz-form-label>
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+                <nz-select
+                  nzShowSearch
+                  nzAllowClear
+                  nzPlaceHolder="Choisir la monnaie"
+                  formControlName="currency"
+                  class="form-input"
+                >
+                  <nz-option nzLabel="XOF" nzValue="XOF"></nz-option>
+                </nz-select> </nz-form-control
+            ></nz-form-item>
+          </nz-col>
+
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control nzErrorTip="">
+                <nz-form-label class="label"
+                  >Domaine de la boutique</nz-form-label
+                >
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+                <input
+                  nz-input
+                  class="form-input"
+                  type="text"
+                  formControlName="localDomain"
+                  readonly
+                /> </nz-form-control
+            ></nz-form-item>
+          </nz-col>
+
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control>
+                <nz-form-label class="label">Text copiryght</nz-form-label>
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+                <input
+                  nz-input
+                  formControlName="copyRightText"
+                  class="form-input"
+                  type="text" /></nz-form-control
+            ></nz-form-item>
+          </nz-col>
+        </nz-row>
+      </div>
+    </div>
+  </div>
+
+  <div class="status">
+    <h4>Etat de la boutique</h4>
+
+    <nz-radio-group
+      [(ngModel)]="shopPublishedStatus"
+      [ngModelOptions]="{ standalone: true }"
+    >
+      <label class="radio" nz-radio [nzValue]="0">Maintenance</label>
+      <label class="radio" nz-radio [nzValue]="1">Publié</label>
+    </nz-radio-group>
+
+    <div class="grid-cols-2">
+      <div class="faveIcon">
+        <h4>Logo</h4>
+        <span>Format : PNG, JPG, GIF</span>
+
+        <div class="downald">
+          <nz-upload
+            nzListType="picture-card"
+            [(nzFileList)]="fileLogoList"
+            [nzShowButton]="fileLogoList.length < 1"
+            [nzPreview]="handleLogoPreview"
+            [nzAccept]="'.jpg, .jpeg, .png'"
+            (nzChange)="handleLogoChange($event)"
+          >
+            <div>
+              <span
+                nz-icon
+                nzType="upload"
+                nzTheme="outline"
+                class="upload-icon"
+              ></span>
+            </div>
+          </nz-upload>
+          <nz-modal
+            [nzVisible]="previewLogoVisivile"
+            [nzContent]="modalContent"
+            [nzFooter]="null"
+            (nzOnCancel)="previewLogoVisivile = false"
+          >
+            <ng-template #modalContent>
+              <img [src]="previewFaviconImage" [ngStyle]="{ width: '100%' }" />
+            </ng-template>
+          </nz-modal>
+        </div>
+      </div>
+
+      <div class="faveIcon">
+        <h4>Favicon</h4>
+        <span>Format : PNG, JPG, GIF</span>
+
+        <div class="downald">
+          <nz-upload
+            nzListType="picture-card"
+            [(nzFileList)]="fileFaviconList"
+            [nzShowButton]="fileFaviconList.length < 1"
+            [nzPreview]="handleFaviconPreview"
+            [nzAccept]="'.jpg, .jpeg, .png'"
+            (nzChange)="handleFaviconChange($event)"
+          >
+            <div>
+              <span
+                nz-icon
+                nzType="upload"
+                nzTheme="outline"
+                class="upload-icon"
+              ></span>
+            </div>
+          </nz-upload>
+          <nz-modal
+            [nzVisible]="previewFaviconVisivile"
+            [nzContent]="modalContent"
+            [nzFooter]="null"
+            (nzOnCancel)="previewFaviconVisivile = false"
+          >
+            <ng-template #modalContent>
+              <img [src]="previewFaviconImage" [ngStyle]="{ width: '100%' }" />
+            </ng-template>
+          </nz-modal>
+        </div>
+      </div>
+    </div>
+
+    <div class="colorTheme">
+      <h4>Couleurs</h4>
+      <h3>Theme Claire</h3>
+      <br />
+      <nz-divider nzText="Couleur Primaire"></nz-divider>
+      <div class="grid-cols-2">
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.LIGHT.primary.text'"
+          [label]="'Couleur primaire (Texte)'"
+          [selectedColor]="THEME.LIGHT.primary.text"
+        ></app-simple-color-picker>
+
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.LIGHT.primary.surface'"
+          [label]="'Couleur primaire (Surface)'"
+          [selectedColor]="THEME.LIGHT.primary.surface"
+        ></app-simple-color-picker>
+      </div>
+
+      <nz-divider nzText="Couleur secondaire"></nz-divider>
+
+      <div class="grid-cols-2">
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.LIGHT.secondary.text'"
+          [label]="'Couleur secondaire (Texte)'"
+          [selectedColor]="THEME.LIGHT.secondary.text"
+        ></app-simple-color-picker>
+
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.LIGHT.secondary.surface'"
+          [label]="'Couleur secondaire (Surface)'"
+          [selectedColor]="THEME.LIGHT.secondary.surface"
+        ></app-simple-color-picker>
+      </div>
+      <nz-divider nzText="Couleur Tertiaire"></nz-divider>
+
+      <div class="grid-cols-2">
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.LIGHT.ternary.text'"
+          [label]="'Couleur tertiaire (Texte)'"
+          [selectedColor]="THEME.LIGHT.ternary.text"
+        ></app-simple-color-picker>
+
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.LIGHT.ternary.surface'"
+          [label]="'Couleur tertiaire (Surface)'"
+          [selectedColor]="THEME.LIGHT.ternary.surface"
+        ></app-simple-color-picker>
+      </div>
+
+      <nz-divider nzText="Couleur Erreur"></nz-divider>
+
+      <div class="grid-cols-2">
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.LIGHT.error.text'"
+          [label]="'Couleur erreur (Texte)'"
+          [selectedColor]="THEME.LIGHT.error.text"
+        ></app-simple-color-picker>
+
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.LIGHT.error.surface'"
+          [label]="'Couleur tertiaire (Surface)'"
+          [selectedColor]="THEME.LIGHT.error.surface"
+        ></app-simple-color-picker>
+      </div>
+
+      <br />
+
+      <h3>Theme Sombre</h3>
+      <br />
+      <nz-divider nzText="Couleur Primaire"></nz-divider>
+      <div class="grid-cols-2">
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.DARK.primary.text'"
+          [label]="'Couleur primaire (Texte)'"
+          [selectedColor]="THEME.DARK.primary.text"
+        ></app-simple-color-picker>
+
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.DARK.primary.surface'"
+          [label]="'Couleur primaire (Surface)'"
+          [selectedColor]="THEME.DARK.primary.surface"
+        ></app-simple-color-picker>
+      </div>
+
+      <nz-divider nzText="Couleur secondaire"></nz-divider>
+
+      <div class="grid-cols-2">
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.DARK.secondary.text'"
+          [label]="'Couleur secondaire (Texte)'"
+          [selectedColor]="THEME.DARK.secondary.text"
+        ></app-simple-color-picker>
+
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.DARK.secondary.surface'"
+          [label]="'Couleur secondaire (Surface)'"
+          [selectedColor]="THEME.DARK.secondary.surface"
+        ></app-simple-color-picker>
+      </div>
+      <nz-divider nzText="Couleur Tertiaire"></nz-divider>
+
+      <div class="grid-cols-2">
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.DARK.ternary.text'"
+          [label]="'Couleur tertiaire (Texte)'"
+          [selectedColor]="THEME.DARK.ternary.text"
+        ></app-simple-color-picker>
+
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.DARK.ternary.surface'"
+          [label]="'Couleur ternary (Surface)'"
+          [selectedColor]="THEME.DARK.ternary.surface"
+        ></app-simple-color-picker>
+      </div>
+
+      <nz-divider nzText="Couleur Erreur"></nz-divider>
+
+      <div class="grid-cols-2">
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.DARK.error.text'"
+          [label]="'Couleur erreur (Texte)'"
+          [selectedColor]="THEME.DARK.error.text"
+        ></app-simple-color-picker>
+
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.DARK.error.surface'"
+          [label]="'Couleur erreur (Surface)'"
+          [selectedColor]="THEME.DARK.error.surface"
+        ></app-simple-color-picker>
+      </div>
+    </div>
+  </div>
+</form>
+
+<div class="flex jc-center mt-1 pt-1 items-end mb-1" style="padding-top: 1rem">
+  <button
+    nz-button
+    nzShape="round"
+    [nzLoading]="isLoading"
+    (click)="onSubmit()"
+    [disabled]="form.invalid || isLoading"
+  >
+    Mettre à jour ma boutique
+  </button>
+</div>

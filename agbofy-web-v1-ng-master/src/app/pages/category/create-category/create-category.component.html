@@ -1,0 +1,37 @@
+<app-simple-back-navigation
+  [haveTitle]="true"
+  [titleText]="'Enregistrement de catégorie'"
+></app-simple-back-navigation>
+
+<div class="card mt-2">
+  <div class="stepper_container flex gap-1rem">
+    <div
+      class="stepper-item"
+      [class.active]="currentStep > item.key"
+      *ngFor="let item of STEPS"
+    ></div>
+  </div>
+
+  <ng-container *ngIf="currentStep === 1">
+    <app-name-steps
+      [name]="categoryName"
+      (onGoNext)="goNextStep($event)"
+    ></app-name-steps>
+  </ng-container>
+
+  <ng-container *ngIf="currentStep === 2">
+    <app-description-steps
+      (onGoNext)="goNextStep($event)"
+      (onGoPrevious)="goPrevious()"
+      [description]="categoryDescription"
+    ></app-description-steps>
+  </ng-container>
+
+  <ng-container *ngIf="currentStep === 3">
+    <app-add-img-steps
+      (onGoNext)="goNextStep($event)"
+      (onGoPrevious)="goPrevious()"
+      [isLoading]="isLoading"
+    ></app-add-img-steps>
+  </ng-container>
+</div>

@@ -1,0 +1,46 @@
+<div class="contentNavBar">
+  <div class="groupTag">
+    <button
+      class="btn-plus"
+      nz-button
+      nzType="primary"
+      nzShape="circle"
+      (click)="onAction()"
+    >
+      <i nz-icon [nzType]="icon" nzTheme="outline"></i>
+    </button>
+  </div>
+  <div class="goupbtns">
+    <div class="inputs">
+      <input
+        class="p-1"
+        type="search"
+        [(ngModel)]="search"
+        (ngModelChange)="changeSearch($event)"
+        placeholder="Rechercher"
+      />
+      <img class="search" src="/assets/icons/Search.svg" alt="" />
+    </div>
+
+    <div
+      [ngClass]="
+        activeMode === 'LIST'
+          ? 'active-mode cursor-pointer icon-toggle'
+          : 'inactive-mode cursor-pointer icon-toggle'
+      "
+      (click)="onToggleViewMode('LIST')"
+    >
+      <span nz-icon nzType="ordered-list" nzTheme="outline"></span>
+    </div>
+    <div
+      [ngClass]="
+        activeMode === 'GRID'
+          ? 'active-mode cursor-pointer icon-toggle'
+          : 'inactive-mode cursor-pointer icon-toggle'
+      "
+      (click)="onToggleViewMode('GRID')"
+    >
+      <span nz-icon nzType="appstore" nzTheme="outline"></span>
+    </div>
+  </div>
+</div>

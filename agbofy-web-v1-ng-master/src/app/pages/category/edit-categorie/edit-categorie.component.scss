@@ -1,0 +1,19 @@
+//
+
+.stepper-item {
+  background-color: #e9dbd4;
+  width: 100%;
+  height: 12px;
+  border-radius: 20px;
+}
+.stepper_container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.stepper-item {
+  &.active {
+    background-color: #ff7c41;
+  }
+}

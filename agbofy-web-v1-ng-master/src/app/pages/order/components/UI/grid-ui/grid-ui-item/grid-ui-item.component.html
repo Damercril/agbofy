@@ -1,0 +1,21 @@
+<div class="card cursor-pointer" (click)="goDetails()">
+  <div class="top">
+    <div class="icon-container">
+      <span nz-icon nzType="more" nzTheme="outline" class="icon"></span>
+    </div>
+  </div>
+  <div class="content">
+    <div class="ticket">
+      <!-- <span nz-icon [nzType]="data.icon" nzTheme="outline"></span> -->
+    </div>
+    <div class="description">
+      <div>Commande {{ data.createdAt | date }}</div>
+      <nz-tag [nzColor]="(data.status | orderStatus).color">{{
+        (data.status | orderStatus).label
+      }}</nz-tag>
+
+      <div>{{ data.client.lastName }}</div>
+      <div>{{ data.articlesCartList.length }} articles</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<div class="loginUi">
+  <div class="contentLogin">
+    <h3 class="title">Mot de passe oublié ?</h3>
+    <p class="subtile">Entrer votre email pour récuperer votre mot de passe</p>
+
+    <div class="formGroup">
+      <form
+        nz-form
+        class="login-form"
+        [formGroup]="form"
+        (ngSubmit)="onSubmit()"
+      >
+        <nz-form-item>
+          <nz-form-control nzErrorTip="Entrer votre email">
+            <nz-input-group class="inputs" nzPrefixIcon="mail">
+              <input
+                type="email"
+                nz-input
+                formControlName="email"
+                placeholder="Entrer votre email"
+              />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <div nz-row class="login-form-margin">
+          <div nz-col [nzSpan]="24">
+            <a class="login-form-forgot" (click)="goLogin()">Se connecter</a>
+          </div>
+        </div>
+
+        <button
+          nz-button
+          class="login-form-button login-form-margin"
+          [nzType]="'primary'"
+          [nzLoading]="isLoading"
+          [disabled]="isLoading || form.invalid"
+        >
+          Envoyer
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

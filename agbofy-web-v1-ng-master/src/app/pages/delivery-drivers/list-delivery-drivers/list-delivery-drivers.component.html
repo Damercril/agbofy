@@ -1,0 +1,21 @@
+<app-simple-top-navigation
+  (onNavigateCreate)="onTopbarAction($event)"
+  (toggleView)="toggleViewMode($event)"
+  [activeMode]="displayMode"
+  (onSearch)="handleSearch($event)"
+></app-simple-top-navigation>
+
+<div class="card mt-2" *ngIf="displayMode === 'LIST'">
+  <app-table-ui
+    (onNavigateEditPage)="goEdit($event)"
+    (onNavigateDetailsPage)="goDetails($event)"
+    [currentSearch]="currentSearch"
+  ></app-table-ui>
+</div>
+<div class="mt-2" style="padding: 1rem">
+  <app-grid-ui
+    *ngIf="displayMode === 'GRID'"
+    (onGoDetails)="goDetails($event)"
+    [currentSearch]="currentSearch"
+  ></app-grid-ui>
+</div>

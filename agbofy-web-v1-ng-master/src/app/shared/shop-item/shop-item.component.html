@@ -1,0 +1,39 @@
+<div class="card pos-r">
+  <div class="top">
+    <ng-container *ngIf="shopData.image">
+      <div
+        class="shop_picture"
+        [ngStyle]="{
+          'background-image': 'url(' + shopData.image + ')'
+        }"
+      ></div
+    ></ng-container>
+
+    <ng-container *ngIf="!shopData.image">
+      <div
+        class="shop_picture"
+        [ngStyle]="{
+          'background-image':
+            'url(' + pictureUrl + shopData.name.fr?.slice(0, 2) + ')'
+        }"
+      ></div>
+    </ng-container>
+  </div>
+
+  <b class="font-md"> {{ shopData.name.fr }}</b>
+
+  <button
+    nz-button
+    nzType="primary"
+    nzShape="round"
+    (click)="onActiveShop()"
+    class="primary-btn"
+  >
+    <span> Connecter la boutique </span>
+    <span nz-icon nzType="select" nzTheme="outline"></span>
+  </button>
+
+  <!-- <div class="icon-container">
+    <span nz-icon nzType="delete" nzTheme="outline" class="icon"></span>
+  </div> -->
+</div>

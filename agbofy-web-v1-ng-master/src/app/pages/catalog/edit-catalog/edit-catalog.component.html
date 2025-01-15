@@ -1,0 +1,84 @@
+<form [formGroup]="form" class="form-padding">
+  <div class="step-title">Mettre à jour votre catalogue</div>
+
+  <div class="d-flex-col">
+    <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+      <nz-form-item>
+        <nz-form-control nzErrorTip="Veuillez saisir le nom du produit">
+          <nz-form-label class="label" nzRequired>Nom du produit</nz-form-label>
+          <nz-input-group class="" style="margin-top: 0.5rem">
+            <input
+              formControlName="name"
+              type="text"
+              nz-input
+              class="form-input"
+              nz-input
+              placeholder="Ex : Chaussure, Iphone 15"
+            /> </nz-input-group></nz-form-control></nz-form-item
+    ></nz-col>
+
+    <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+      <nz-form-item>
+        <nz-form-control nzErrorTip="Veuillez saisir le prix du produit">
+          <nz-form-label class="label" nzRequired
+            >Prix du produit</nz-form-label
+          >
+          <nz-input-group class="" style="margin-top: 0.5rem">
+            <input
+              formControlName="price"
+              type="text"
+              nz-input
+              class="form-input"
+              nz-input
+            /> </nz-input-group></nz-form-control></nz-form-item
+    ></nz-col>
+
+    <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+      <nz-form-item>
+        <nz-form-control nzErrorTip="Veuillez saisir le genre du livreur">
+          <nz-form-label class="label" nzRequired>Catégorie</nz-form-label>
+          <nz-input-group class="" style="margin-top: 0.5rem">
+            <nz-select
+              nzShowSearch
+              nzAllowClear
+              nzPlaceHolder="Choisir le genre"
+              formControlName="category"
+            >
+              <nz-option
+                [nzLabel]="item.name.fr"
+                [nzValue]="item.id"
+                *ngFor="let item of categories"
+              ></nz-option> </nz-select
+          ></nz-input-group> </nz-form-control
+      ></nz-form-item>
+    </nz-col>
+
+    <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+      <nz-form-item>
+        <nz-form-control nzErrorTip="Veuillez saisir le genre du livreur">
+          <nz-form-label class="label">Description</nz-form-label>
+          <nz-input-group class="" style="margin-top: 0.5rem">
+            <textarea
+              formControlName="description"
+              nz-input
+              class="form-input"
+              placeholder="Description..."
+              [nzAutosize]="{ minRows: 5, maxRows: 20 }"
+            ></textarea>
+          </nz-input-group> </nz-form-control
+      ></nz-form-item>
+    </nz-col>
+
+    <div class="flex-right">
+      <button
+        nz-button
+        nzType="primary"
+        (click)="onSubmit()"
+        [nzLoading]="isLoading"
+        [disabled]="form.invalid"
+      >
+        Mettre à jour
+      </button>
+    </div>
+  </div>
+</form>

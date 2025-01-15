@@ -1,0 +1,54 @@
+<div class="cardSection mb-1">
+  <div class="card">
+    <div class="ronde">
+      <img src="/assets/icons/dollar-symbol.svg" alt="" />
+    </div>
+    <div class="groupText">
+      <h6>{{ stats.totalArticlesSold }}</h6>
+      <p>ventes</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ronde">
+      <img src="/assets/icons/delivery-truck.svg" alt="" />
+    </div>
+    <div class="groupText">
+      <h6>{{ stats.totalDeliveriesInProgress }}</h6>
+      <p>Livraison en cours</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ronde">
+      <img src="/assets/icons/Buy2.svg" alt="" />
+    </div>
+    <div class="groupText">
+      <h6>{{ stats.totalArticles }}</h6>
+      <p>Articles en vente</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ronde">
+      <img src="/assets/icons/Category2.svg" alt="" />
+    </div>
+    <div class="groupText">
+      <h6>{{ stats.totalArticlesCategories }}</h6>
+      <p>catégories</p>
+    </div>
+  </div>
+</div>
+
+<nz-row nzGutter="24" class="mb-1">
+  <nz-col [nzMd]="12" [nzXs]="24">
+    <div class="chart-container center">
+      <canvas id="linechart"></canvas></div
+  ></nz-col>
+  <nz-col [nzMd]="12" [nzXs]="24">
+    <div class="chart-container"><canvas id="deliveryBarChart"></canvas></div>
+  </nz-col>
+</nz-row>
+
+<nz-row nzGutter="24" class="mb-1">
+  <nz-col [nzMd]="24" [nzXs]="24">
+    <div class="chart-container center"><canvas id="piechart"></canvas></div>
+  </nz-col>
+</nz-row>

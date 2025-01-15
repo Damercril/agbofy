@@ -1,0 +1,72 @@
+<nz-table
+  #basicTable
+  [nzData]="listOfData"
+  #columnTable
+  [nzData]="listOfData"
+  [nzScroll]="{ x: '1100px' }"
+  [nzShowPagination]="false"
+>
+  <thead>
+    <tr>
+      <th *ngFor="let item of colums" [nzWidth]="item.width">
+        {{ item.label }}
+      </th>
+      <th class="bg-white">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let data of basicTable.data">
+      <td>
+        <ng-container *ngIf="data.avatar">
+          <div
+            class="image"
+            [ngStyle]="{
+              'background-image': 'url(' + data.avatar + ')'
+            }"
+          ></div>
+        </ng-container>
+        <ng-container *ngIf="!data.avatar">
+          <div
+            class="image"
+            [ngStyle]="{
+              'background-image': 'url(' + pictureUrl + data.firstName + ')'
+            }"
+          ></div>
+        </ng-container>
+      </td>
+      <td>{{ data.lastName }} {{ data.firstName }}</td>
+      <td>{{ data.email }}</td>
+      <td>{{ data.phone }}</td>
+      <td>
+        <div class="success-status"></div>
+      </td>
+      <td>
+        <div class="flex gap-1rem">
+          <div class="icon-container" (click)="onDetails(data.id)">
+            <span nz-icon nzType="eye" nzTheme="outline" class="icon"></span>
+          </div>
+          <div class="icon-container" (click)="onEdit(data.id)">
+            <span nz-icon nzType="edit" nzTheme="outline" class="icon"></span>
+          </div>
+          <div class="icon-container" (click)="onDelete(data.id)">
+            <span nz-icon nzType="delete" nzTheme="outline" class="icon"></span>
+          </div>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+<nz-col [nzFlex]="1" [nzXs]="24" class="pagination-link">
+  <nz-pagination
+    (nzPageIndexChange)="onPageIndexChange($event)"
+    (nzPageSizeChange)="onPageSizeChange($event)"
+    [nzPageIndex]="pageIndex"
+    [nzPageSizeOptions]="pageSizeOptions"
+    [nzPageSize]="pageSize"
+    [nzResponsive]="true"
+    [nzSize]="'small'"
+    [nzTotal]="total"
+    class="weni-float-right"
+    nzShowSizeChanger
+  ></nz-pagination>
+</nz-col>

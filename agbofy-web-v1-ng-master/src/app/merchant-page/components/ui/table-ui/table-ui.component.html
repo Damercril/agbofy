@@ -1,0 +1,63 @@
+<nz-table #basicTable [nzData]="listOfData" [nzLoading]="isLoading">
+  <thead>
+    <tr>
+      <th *ngFor="let item of colums" [nzWidth]="item.width">
+        {{ item.label }}
+      </th>
+      <th class="bg-white" [nzWidth]="'100px'">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let data of basicTable.data">
+      <td>
+        <ng-container *ngIf="data.image">
+          <div
+            class="image"
+            [ngStyle]="{
+              'background-image': 'url(' + data.image + ')'
+            }"
+          ></div
+        ></ng-container>
+
+        <ng-container *ngIf="!data.image">
+          <div
+            class="product_picture"
+            [ngStyle]="{
+              'background-image':
+                'url(' + pictureUrl + data.name.fr.slice(0, 2) + ')'
+            }"
+          ></div>
+        </ng-container>
+      </td>
+      <td>{{ data.name.fr }}</td>
+      <td>
+        <div class="flex items-center gap-1rem">
+          <div class="icon-container">
+            <span
+              nz-icon
+              nzType="eye"
+              nzTheme="outline"
+              class="icon-no-rotate"
+            ></span>
+          </div>
+          <div class="icon-container">
+            <span
+              nz-icon
+              nzType="edit"
+              nzTheme="outline"
+              class="icon-no-rotate"
+            ></span>
+          </div>
+          <div class="icon-container">
+            <span
+              nz-icon
+              nzType="delete"
+              nzTheme="outline"
+              class="icon-no-rotate"
+            ></span>
+          </div>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

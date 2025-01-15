@@ -1,0 +1,11 @@
+<div
+  class="link flex items-center gap-0 cursor-pointer"
+  [ngClass]="isActive ? 'link-active p-1' : 'p-1 link-inactive'"
+  (click)="goRoute(link)"
+>
+  <div class="icon-container">
+    <span nz-icon [nzType]="icon" nzTheme="outline"></span>
+  </div>
+
+  <div class="link-text">{{ title }}</div>
+</div>

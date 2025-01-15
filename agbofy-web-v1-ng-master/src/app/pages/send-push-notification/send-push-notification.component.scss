@@ -1,0 +1,73 @@
+::ng-deep {
+  .ant-select-selector {
+    border-radius: 24px !important;
+    border: 1px solid rgba(0, 0, 0, 0.15) !important;
+
+    background: #fff8f4 !important;
+  }
+
+  .ant-upload,
+  .ant-upload-list-picture-card-container {
+    width: 100% !important;
+  }
+}
+
+.form-input {
+  border-radius: 24px !important;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+
+  background: #fff8f4;
+}
+label {
+  color: #383440 !important;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+.form-padding {
+  padding: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.ant-btn-primary {
+  border-radius: 24px;
+  background: #ff7c41;
+  border: none;
+}
+
+.flex-center {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+
+  justify-content: center;
+  align-items: center;
+}
+
+.d-flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.center-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.step-title {
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 576px) {
+  .form-padding {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+}

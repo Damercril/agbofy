@@ -1,0 +1,20 @@
+<div>
+  <p class="p-2">
+    {{ description }}
+  </p>
+
+  <div class="border-top">
+    <div class="footer flex jc-between">
+      <button nz-button nzShape="round" (click)="onCancel()">Annuler</button>
+      <button
+        nzShape="round"
+        nz-button
+        nzType="primary"
+        class="primary-btn"
+        (click)="onSubmit()"
+      >
+        Confirmer
+      </button>
+    </div>
+  </div>
+</div>

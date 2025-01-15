@@ -1,0 +1,25 @@
+label {
+  color: #383440;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+.color_code {
+  color: #17131d;
+  font-size: 20px;
+  font-weight: 500;
+}
+.previewCircle {
+  width: 25px;
+  height: 25px;
+  border-radius: 100px;
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px,
+    rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+}
+.jc-center {
+  justify-content: center;
+}
+
+.text-center {
+  text-align: center;
+}

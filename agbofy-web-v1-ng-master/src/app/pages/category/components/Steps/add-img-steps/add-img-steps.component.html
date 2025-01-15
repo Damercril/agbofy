@@ -1,0 +1,47 @@
+<div class="form-padding">
+  <div class="contentNameCreate">
+    <h5>Image de votre catégorie</h5>
+
+    <div class="flex-col">
+      <nz-upload
+        nzListType="picture-card"
+        [(nzFileList)]="fileList"
+        [nzShowButton]="fileList.length < 1"
+        [nzPreview]="handlePreview"
+        (nzChange)="handleChange($event)"
+      >
+        <ng-container>
+          <i class="upload-icon"></i>
+          <div class="ant-upload-text">
+            <img class="miniImg" src="/assets/images/Image.svg" alt="" />
+          </div>
+        </ng-container>
+        <img style="width: 100%" />
+      </nz-upload>
+    </div>
+
+    <div class="w-full groupBtn">
+      <button
+        nz-button
+        nzType="primary"
+        (click)="goPrevious()"
+        [disabled]="isLoading"
+        [nzLoading]="isLoading"
+      >
+        <span nz-icon nzType="arrow-left" nzTheme="outline"></span>
+        Précédent
+      </button>
+
+      <button
+        nz-button
+        nzType="primary"
+        [disabled]="isLoading"
+        [nzLoading]="isLoading"
+        (click)="goNextStep()"
+      >
+        Soumettre
+        <span nz-icon nzType="arrow-right" nzTheme="outline"></span>
+      </button>
+    </div>
+  </div>
+</div>

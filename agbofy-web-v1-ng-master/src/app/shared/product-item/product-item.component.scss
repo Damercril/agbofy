@@ -1,0 +1,58 @@
+::ng-deep {
+  nz-tag {
+    border-radius: 15px !important;
+    margin-top: 1rem !important;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 24px;
+  background: #fff;
+  transition: 0.5s ease-in;
+
+  &:hover {
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px,
+      rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    transition: 0.5s ease-in;
+    cursor: pointer;
+  }
+}
+
+.product-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 24px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.price {
+  color: rgba(56, 52, 64, 0.65);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.icon-container {
+  width: 25px;
+  height: 25px;
+  background-color: #000;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  color: #fff !important;
+  rotate: -90deg;
+}

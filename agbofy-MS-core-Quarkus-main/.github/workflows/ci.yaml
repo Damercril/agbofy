@@ -1,0 +1,64 @@
+# This workflow will build a Java project with Maven, and cache/restore any dependencies to improve the workflow execution time
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-java-with-maven
+
+# This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+
+name: Java CI with Maven
+
+on:
+  push:
+    branches: [ "main_deprecated" ]
+  pull_request:
+    branches: [ "main_deprecated" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up JDK 11
+        uses: actions/setup-java@v3
+        with:
+          java-version: '11'
+          distribution: 'adopt'
+          cache: maven
+
+      - name: Build with Maven
+        run: ./mvnw clean package -Dquarkus.package.type=legacy-jar -Dmaven.test.skip=true -Dquarkus.profile=test
+
+      - name: Upload the Target Folder as an Artifact
+        uses: actions/upload-artifact@v4.1.0
+        with:
+          name: target
+          path: target/*
+
+      #- name: Download the Target Folder
+      #  uses: actions/download-artifact@v2
+      #  with:
+      #    name: target
+
+      - name: Copy Target Folder to the Server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SERVER_HOST_DEV }}
+          username: ${{ secrets.SERVER_USER_DEV }}
+          password: ${{ secrets.SSH_PASS_DEV }}
+          port: ${{ secrets.SERVER_PORT_DEV }}
+          source: "target"
+          target: "/root/agbofyMsCore"
+
+      - name: Deploy to Server
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SERVER_HOST_DEV }}
+          username: ${{ secrets.SERVER_USER_DEV }}
+          password: ${{ secrets.SSH_PASS_DEV }}
+          port: ${{ secrets.SERVER_PORT_DEV }}
+          script: |
+            cd /root/agbofyMsCore
+            pm2 stop ms-agbofy-api || true
+            pm2 start pm2.json
+            pm2 save

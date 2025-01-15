@@ -1,0 +1,43 @@
+<div class="sliders">
+    
+<div *ngIf="images && images.length >0" class="carousel-container">
+
+    <img *ngFor="let image of images ;let i=index;" 
+    [src]="image.imagesSrc" [alt]=""
+    [ngClass]="{'image-active':selectedIndex === i}"
+    class="fade"
+    
+    >
+
+   
+
+    <button *ngIf="controls" class="btn-carousel btn-prev">
+        <img src="assets/icons/iconeLeft.svg" alt="">
+       <p (click)="openPrevClick()">  <span nz-icon nzType="left" nzTheme="outline"></span></p>
+    </button>
+
+    <button *ngIf="controls" class="btn-carousel btn-next">
+        <img src="assets/icons/iconeLeft.svg" alt="">
+       
+       <p (click)="openNextClick()"><span nz-icon nzType="right" nzTheme="outline"></span></p>
+    </button>
+
+    
+</div>
+
+<div *ngIf="indicators" class="carousel-dot-container">
+
+    <span *ngFor="let dot of images ;let i=index;"
+    
+    class="dot"
+    [ngClass]="{'active':selectedIndex ===i}"
+    (click)="selectImage(i)"
+    >
+
+    </span>
+
+</div>
+</div>
+
+
+    

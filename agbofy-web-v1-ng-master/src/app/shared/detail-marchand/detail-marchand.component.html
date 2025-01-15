@@ -1,0 +1,95 @@
+
+<div class="globDetail">
+    <div class="adminConect">
+        <div class="cardUser">
+            <div class="cards">
+                <img src="/assets/images/marchand.svg" alt="">
+                <button class="btns" nz-button nzType="primary">actif
+
+                    <svg class="active" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="none">
+                        <circle cx="5.5" cy="5.5" r="5.5" transform="matrix(-1 0 0 1 11 0)" fill="#15D520"/>
+                    </svg>
+                </button>
+               
+            </div>
+        </div>
+        <div class="detailList">
+            <div class="detail">
+                <p>Nom du marchand</p>
+                <span>Testeur</span>
+            </div>
+            <div class="detail">
+                <p>Prénom(s) du marchand</p>
+                <span>Test</span>
+            </div>
+            <div class="detail">
+                <p>Telephone</p>
+                <span>124567776</span>
+            </div>
+            <div class="detail">
+                <p>E-mail</p>
+                <span>abc@gmail.com</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main">
+        <nz-table #columnTable [nzData]="listOfData" [nzScroll]="{ x: '1100px' }">
+          <thead>
+            <tr>
+              <th nzLeft nzWidth="120px">Client</th>
+              <th>Contact du client</th>
+              <th>Addresse</th>
+              <th>Date de commande</th>
+              <th>Statut</th>
+              <th nzWidth="100px">Livreur</th>
+              <th nzRight nzWidth="120px">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="31"
+                  height="31"
+                  viewBox="0 0 31 31"
+                  fill="none"
+                >
+                  <path
+                    d="M15.5001 2.58321C22.6301 2.58321 28.4168 8.36987 28.4168 15.4999C28.4168 22.6299 22.6301 28.4165 15.5001 28.4165C8.35722 28.4165 2.58347 22.6299 2.58347 15.4999C2.58347 8.36987 8.35722 2.58321 15.5001 2.58321ZM21.2868 13.9512C20.4214 13.9512 19.7368 14.6474 19.7368 15.4999C19.7368 16.3524 20.4214 17.0499 21.2868 17.0499C22.1393 17.0499 22.8239 16.3524 22.8239 15.4999C22.8239 14.6474 22.1393 13.9512 21.2868 13.9512ZM15.5001 13.9512C14.6476 13.9512 13.9501 14.6474 13.9501 15.4999C13.9501 16.3524 14.6476 17.0499 15.5001 17.0499C16.3526 17.0499 17.0372 16.3524 17.0372 15.4999C17.0372 14.6474 16.3526 13.9512 15.5001 13.9512ZM9.71347 13.9512C8.86097 13.9512 8.16347 14.6474 8.16347 15.4999C8.16347 16.3524 8.86097 17.0499 9.71347 17.0499C10.566 17.0499 11.2505 16.3524 11.2505 15.4999C11.2505 14.6474 10.566 13.9512 9.71347 13.9512Z"
+                    fill="#383440"
+                  />
+                </svg>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let data of columnTable.data">
+              <td nzLeft>
+                {{ data.client }}
+              </td>
+      
+              <td>{{ data.contact }}</td>
+              <td>{{ data.adresse }}</td>
+              <td>{{ data.date }}</td>
+              <td>
+                <ng-container *ngIf="data.type === 'orange'">
+                  <nz-tag class="tag" [nzColor]="'orange'">{{ data.statut }} </nz-tag>
+                </ng-container>
+                <ng-container *ngIf="data.type === 'violet'">
+                  <nz-tag class="tag2" [nzColor]="'orange'"
+                    >{{ data.statut }}
+                  </nz-tag>
+                </ng-container>
+                <ng-container *ngIf="data.type === 'jaune'">
+                  <nz-tag class="tag3" [nzColor]="'orange'"
+                    >{{ data.statut }}
+                  </nz-tag>
+                </ng-container>
+              </td>
+              <td>
+                {{ data.livreur }}
+              </td>
+              <td nzRight></td>
+            </tr>
+          </tbody>
+        </nz-table>
+    </div>
+      
+</div>

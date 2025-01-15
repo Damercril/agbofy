@@ -1,0 +1,152 @@
+::ng-deep {
+  .ant-select-selector,
+  .ant-picker-range {
+    border-radius: 24px !important;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  width: 100%;
+  height: 66px;
+  border-radius: 24px;
+  margin-bottom: 20px;
+}
+
+nz-input-group {
+  width: 195px;
+  height: 38px;
+  border-radius: 15px;
+}
+
+.ant-input,
+.ant-input-affix-wrapper {
+  background-color: #fff7f3;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  margin-right: 15px;
+}
+
+.left {
+  display: flex;
+  margin-left: 15px;
+  align-items: center;
+}
+
+.left button {
+  background-color: #ff7c41;
+  width: 43px;
+  height: 43px;
+  border: none;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.other {
+  display: flex;
+  margin: 0 auto;
+}
+
+.other .child-one {
+  background-color: #ff7c41;
+  margin-left: 15px;
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 43px;
+}
+
+.other .child-two {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  margin-left: 15px;
+}
+
+.cardSection {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 20px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+
+  .ronde {
+    width: 4em;
+    height: 4em;
+    border-radius: 50%;
+    background: rgba(255, 124, 65, 1);
+    position: relative;
+
+    img {
+      width: 3em;
+      height: 3em;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+.groupText {
+  line-height: 15px;
+  h6 {
+    color: #17131d;
+    font-size: 28px;
+    font-weight: 600;
+  }
+  p {
+    color: #17131d;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  span {
+    color: rgba(23, 19, 29, 0.71);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+  }
+}
+
+.tag {
+  border-radius: 20px;
+  background-color: #ffb7b7;
+  padding: 10px 10px;
+  color: black;
+  font-size: 16px;
+  border: none;
+}
+.tag2 {
+  border-radius: 20px;
+  padding: 10px 10px;
+  color: black;
+  font-size: 16px;
+  background-color: #ded2ff;
+  border: none;
+}
+.tag3 {
+  background-color: #c5ffdc;
+  border-radius: 20px;
+  padding: 10px 10px;
+  color: black;
+  font-size: 16px;
+  border: none;
+}

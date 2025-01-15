@@ -1,0 +1,75 @@
+<div class="form-padding">
+  <div>
+    <div class="step-title">Prix & Stocks</div>
+  </div>
+
+  <div class="d-flex-col">
+    <div class="jc-between">
+      <form [formGroup]="form" class="jc-item">
+        <label for="">Prix</label>
+
+        <div class="price-container flex items-center">
+          <input
+            formControlName="price"
+            nz-input
+            type="number"
+            class="no-background-input"
+          />
+        </div>
+      </form>
+      <div class="jc-item">
+        <label for="">Quantité disponible</label>
+
+        <div class="price-container flex items-center">
+          <span
+            nz-icon
+            nzType="minus"
+            nzTheme="outline"
+            class="cursor-pointer"
+            (click)="manageAvailableQuantity('reduce')"
+          ></span>
+          <input
+            nz-input
+            [(ngModel)]="availableQuantity"
+            class="no-background-input"
+          />
+          <span
+            nz-icon
+            nzType="plus"
+            nzTheme="outline"
+            class="cursor-pointer"
+            (click)="manageAvailableQuantity('increase')"
+          ></span>
+        </div>
+      </div>
+      <div class="jc-item">
+        <label for="">Dévise</label>
+
+        <div class="price-container flex items-center">
+          <nz-select style="width: 150px">
+            <nz-option nzValue="XOF" nzLabel="XOF"></nz-option>
+          </nz-select>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-right mt-3">
+      <div class="w-full">
+        <button nz-button nzType="primary" (click)="goPrevious()">
+          <span nz-icon nzType="arrow-left" nzTheme="outline"></span>
+          Précédent
+        </button>
+
+        <button
+          nz-button
+          nzType="primary"
+          [disabled]="form.invalid"
+          (click)="goNextStep()"
+        >
+          Suivant
+          <span nz-icon nzType="arrow-right" nzTheme="outline"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

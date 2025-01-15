@@ -1,0 +1,7 @@
+<div class="grid-cols-4">
+  <app-product-item
+    *ngFor="let item of listOfData"
+    [catalogData]="item"
+    (goDetails)="goDetails($event)"
+  ></app-product-item>
+</div>

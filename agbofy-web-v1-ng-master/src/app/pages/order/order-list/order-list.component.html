@@ -1,0 +1,56 @@
+<div class="delyvery">
+  <app-topnavigation-ui
+    (toggleView)="toggleViewMode($event)"
+    (onNavigateCreate)="goCreate($event)"
+    [activeMode]="displayMode"
+    (onSearch)="handleSearch($event)"
+  ></app-topnavigation-ui>
+
+  <div class="mt-1" style="margin-top: 1rem; margin-bottom: 1rem">
+    <app-stats></app-stats>
+  </div>
+
+  <div class="flex jc-end items-center gap-1rem mb-1">
+    <div class="flex gap-1rem items-center">
+      <div>
+        <nz-select
+          nzShowSearch
+          nzPlaceHolder="Choisir le type des commandes a affichés"
+          [ngModel]="status"
+          (ngModelChange)="onChangeFilter($event)"
+        >
+          @for (item of ORDER_CATEGORY; track $index) {
+          <nz-option
+            [nzLabel]="item.libelle"
+            [nzValue]="item.value"
+          ></nz-option>
+
+          }
+        </nz-select>
+      </div>
+
+      <nz-range-picker
+        nzFormat="dd/MM/yyyy"
+        [(ngModel)]="selectedDateRange"
+        (nzOnCalendarChange)="onFilterWithDate($event)"
+      ></nz-range-picker>
+    </div>
+  </div>
+
+  <app-table-ui
+    *ngIf="displayMode === 'LIST'"
+    [startDate]="startDate"
+    [endDate]="endDate"
+    [status]="status"
+    [currentSearch]="search"
+  ></app-table-ui>
+  <app-grid-ui
+    *ngIf="displayMode === 'GRID'"
+    [startDate]="startDate"
+    [endDate]="endDate"
+    [status]="status"
+    [currentSearch]="search"
+  ></app-grid-ui>
+  <app-map-ui *ngIf="displayMode === 'MAP'"></app-map-ui>
+  <!-- <app-detail-buy></app-detail-buy> -->
+</div>

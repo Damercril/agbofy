@@ -1,0 +1,47 @@
+<div class="card-item">
+  <div class="top-header">
+    <div class="day">
+      <div class="circle"></div>
+      <div class="bold">{{ dayInfo.day }}</div>
+    </div>
+
+    <div class="icons">
+      <div
+        class="icon-container"
+        nz-tooltip
+        nzTooltipTitle="Confirmer ce temps de disponibilité"
+        (click)="onSubmit()"
+      >
+        <span nz-icon nzType="check" nzTheme="outline"></span>
+      </div>
+    </div>
+  </div>
+
+  <nz-row [nzGutter]="24">
+    <nz-col [nzXs]="24" [nzSm]="24" [nzMd]="12">
+      <label for="">Ouverture</label>
+
+      <nz-time-picker
+        [nzFormat]="'HH:mm'"
+        [nzHourStep]="1"
+        [nzMinuteStep]="5"
+        [nzSecondStep]="10"
+        class="form-input"
+        [(ngModel)]="startHour"
+        [nzDisabled]="isLoading"
+      ></nz-time-picker>
+    </nz-col>
+    <nz-col [nzXs]="24" [nzSm]="24" [nzMd]="12">
+      <label for="">Fermeture</label>
+      <nz-time-picker
+        [nzFormat]="'HH:mm'"
+        [nzHourStep]="1"
+        [nzMinuteStep]="5"
+        [nzSecondStep]="10"
+        class="form-input"
+        [(ngModel)]="endHour"
+        [nzDisabled]="isLoading"
+      ></nz-time-picker>
+    </nz-col>
+  </nz-row>
+</div>

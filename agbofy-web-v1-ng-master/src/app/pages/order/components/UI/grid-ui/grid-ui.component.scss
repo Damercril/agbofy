@@ -1,0 +1,36 @@
+.listCard {
+  background-color: #fff;
+  border-radius: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 1rem;
+  padding: 1rem;
+}
+
+.pagination-link {
+  display: flex;
+  justify-content: flex-end;
+}
+
+// @media (max-width:992px){
+
+//   .listCard {
+//     background-color: #fff;
+//     border-radius: 24px;
+//     display: grid;
+//     grid-template-columns: repeat(1, 1fr);
+//     grid-gap: 1rem;
+//     padding: 1rem;
+//   }
+// }
+
+@media (max-width: 992px) {
+  .listCard {
+    background-color: #fff;
+    border-radius: 24px;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    grid-gap: 1rem;
+    padding: 1rem;
+  }
+}

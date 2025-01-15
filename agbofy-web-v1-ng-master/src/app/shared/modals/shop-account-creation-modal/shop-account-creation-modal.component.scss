@@ -1,0 +1,38 @@
+.box {
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  padding: 3rem;
+}
+
+.icon-container {
+  width: 50px;
+  height: 50px;
+  border-radius: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ff7c41;
+  margin: auto;
+  span {
+    color: white;
+    font-size: 30px;
+  }
+}
+
+.title {
+  font-weight: bold;
+  font-size: 22px;
+}
+
+.primary-btn {
+  background-color: #ff7c41;
+  color: white;
+  border: 1px solid #ff7c41;
+}
+
+p {
+  text-align: center;
+}
+
+.title {
+  text-align: center;
+}

@@ -1,0 +1,37 @@
+<div class="content card">
+  <div class="top">
+    <div class="pos-r">
+      <div
+        class="image"
+        [ngStyle]="{
+          'background-image': 'url(' + pictureUrl + ')'
+        }"
+      ></div>
+      <app-file-upload-button
+        (fileSelected)="onFileSelected($event)"
+        [icon]="isLoading ? 'loading' : 'camera'"
+      ></app-file-upload-button>
+    </div>
+
+    <div class="form">
+      <div class="input-first">
+        <div class="element-left">
+          <h4>{{ categorie.name.fr }}</h4>
+
+          <p>{{ categorie.description.fr }}</p>
+        </div>
+        <div class="element-right">
+          <button
+            nz-button
+            nzType="primary"
+            [nzLoading]="isLoading"
+            [disabled]="isLoading"
+            (click)="goEdit()"
+          >
+            Modifier
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

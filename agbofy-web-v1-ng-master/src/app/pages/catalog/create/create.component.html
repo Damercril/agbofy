@@ -1,0 +1,39 @@
+<div class="card mt-2">
+  <div class="stepper_container flex items-center jc-center gap-1rem">
+    <div
+      class="stepper-item"
+      [class.active]="currentStep > item.key"
+      *ngFor="let item of STEPS"
+    ></div>
+  </div>
+  <ng-container *ngIf="currentStep === 1">
+    <app-product-title-steps
+      [name]="productName"
+      [description]="productDescription"
+      [categorie]="productCategorie"
+      (onGoNext)="goNextStep($event)"
+    ></app-product-title-steps>
+  </ng-container>
+
+  <ng-container *ngIf="currentStep === 2">
+    <app-price-stock-steps
+      (onGoNext)="goNextStep($event)"
+      (onGoPrevious)="goPrevious()"
+    ></app-price-stock-steps>
+  </ng-container>
+
+  <ng-container *ngIf="currentStep === 3">
+    <app-product-image-steps
+      [finalStep]="true"
+      [isLoading]="isLoading"
+      (goNextStep)="goNextStep($event)"
+      (onGoPrevious)="goPrevious()"
+    ></app-product-image-steps>
+  </ng-container>
+  <!-- <ng-container *ngIf="currentStep === 4">
+    <app-specificity-steps
+      (onGoNext)="goNextStep($event)"
+      (onGoPrevious)="goPrevious()"
+    ></app-specificity-steps>
+  </ng-container> -->
+</div>

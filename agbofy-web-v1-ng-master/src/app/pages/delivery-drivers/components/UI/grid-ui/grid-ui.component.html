@@ -1,0 +1,21 @@
+<div class="grid-cols-4">
+  <app-delivery-man-card
+    *ngFor="let item of listOfData"
+    [deliveryMan]="item"
+    (onGoDetails)="goDetails($event)"
+  ></app-delivery-man-card>
+</div>
+<nz-col [nzFlex]="1" [nzXs]="24" class="pagination-link">
+  <nz-pagination
+    (nzPageIndexChange)="onPageIndexChange($event)"
+    (nzPageSizeChange)="onPageSizeChange($event)"
+    [nzPageIndex]="pageIndex"
+    [nzPageSizeOptions]="pageSizeOptions"
+    [nzPageSize]="pageSize"
+    [nzResponsive]="true"
+    [nzSize]="'small'"
+    [nzTotal]="total"
+    class="weni-float-right"
+    nzShowSizeChanger
+  ></nz-pagination>
+</nz-col>

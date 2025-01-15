@@ -1,0 +1,122 @@
+
+
+.globDetail{
+    width: 100%;
+}
+
+.adminConect{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 30px;
+
+}
+.cardUser{
+
+    .cards{
+        width: 100%;
+        height: auto;
+        background-color: #fff;
+        border-radius: 15px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap:10em;
+        align-items: center;
+
+        img {
+            width: 13em;
+            height: 13em;
+        }
+
+        .btns{
+            border-radius: 8px;
+            border: 1px solid var(--Grey-Grey-20, #E5E7EB);
+            background: #FF7C41;
+            padding: 0px 40px;
+            font-size: 18px;
+            position: relative;
+
+            .active{
+                position: absolute;
+                right: -2px;
+                top: -2px;
+            }
+        }
+    }
+}
+.detailList{
+    grid-column: 2/4;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    .detail{
+        width: 100%;
+        height: auto;
+         border-radius: 15px;
+        border: 1px solid rgba(0, 0, 0, 0.10);
+        background: #FFF7F3;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        // line-height: 8px;
+        padding: 10px 40px;
+
+        p{
+        color: #383440;
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 0;
+        }
+        span{
+        color: #383440;
+        font-size: 20px;
+        font-weight: 400;
+        }
+    }
+}
+
+.main {
+    background-color: #ffffff;
+    width: 100%;
+    height: 60vh;
+    border-radius: 24px;
+    margin-top: 2em;
+  }
+  
+  nz-table {
+    border-radius: 24px;
+  }
+  
+  @media (max-width:992px){
+
+    .adminConect{
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        gap: 30px;
+    }
+
+    .cardUser{
+        grid-column: 1/3;
+    }
+
+    .detailList{
+        grid-column: 1/3;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+  }
+
+  @media (max-width:576px){
+
+    .adminConect{
+        display: grid;
+        grid-template-columns: repeat(1,1fr);
+        gap: 30px;
+    
+    }
+    
+  }

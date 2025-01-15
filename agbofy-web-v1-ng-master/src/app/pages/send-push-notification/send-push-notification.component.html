@@ -1,0 +1,97 @@
+<div class="card">
+  <form [formGroup]="form" class="form-padding">
+    <div class="step-title">Envoie de message Marketing</div>
+
+    <div class="d-flex-col">
+      <nz-upload
+        class="avatar-uploader"
+        nzName="avatar"
+        nzListType="picture-card"
+        [(nzFileList)]="FileList"
+        [nzShowButton]="FileList.length < 1"
+        [nzPreview]="handlePreview"
+        [nzAccept]="'.jpg, .jpeg, .png'"
+        (nzChange)="handleImageChange($event)"
+      >
+        <ng-container>
+          <span
+            class="upload-icon"
+            nz-icon
+            [nzType]="isLoading ? 'loading' : 'file-image'"
+          ></span>
+        </ng-container>
+      </nz-upload>
+      <nz-modal
+        [nzVisible]="previewVisible"
+        [nzContent]="modalContentIdentity"
+        [nzFooter]="null"
+        (nzOnCancel)="previewVisible = false"
+      >
+        <ng-template #modalContentIdentity>
+          <img [src]="previewImage" [ngStyle]="{ width: '100%' }" />
+        </ng-template>
+      </nz-modal>
+
+      <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+        <nz-form-item>
+          <nz-form-control nzErrorTip="Veuillez saisir la catégorie">
+            <nz-form-label class="label" nzRequired>Catégorie</nz-form-label>
+            <nz-input-group class="" style="margin-top: 0.5rem">
+              <nz-select
+                nzShowSearch
+                nzAllowClear
+                nzPlaceHolder="Choisir la catégorie"
+                formControlName="category"
+              >
+                <nz-option
+                  [nzLabel]="item.label"
+                  [nzValue]="item.value"
+                  *ngFor="let item of CATEGORIES"
+                ></nz-option> </nz-select
+            ></nz-input-group> </nz-form-control
+        ></nz-form-item>
+      </nz-col>
+
+      <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+        <nz-form-item>
+          <nz-form-control nzErrorTip="Veuillez titre de l'annonce">
+            <nz-form-label class="label" nzRequired>Titre</nz-form-label>
+            <nz-input-group class="" style="margin-top: 0.5rem">
+              <input
+                formControlName="title"
+                type="text"
+                nz-input
+                class="form-input"
+                nz-input
+              /> </nz-input-group></nz-form-control></nz-form-item
+      ></nz-col>
+
+      <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+        <nz-form-item>
+          <nz-form-control nzErrorTip="Le message est requis">
+            <nz-form-label class="label" nzRequired>Message</nz-form-label>
+            <nz-input-group class="" style="margin-top: 0.5rem">
+              <textarea
+                formControlName="message"
+                nz-input
+                class="form-input"
+                placeholder="Message..."
+                [nzAutosize]="{ minRows: 5, maxRows: 20 }"
+              ></textarea>
+            </nz-input-group> </nz-form-control
+        ></nz-form-item>
+      </nz-col>
+
+      <div class="flex-center">
+        <button
+          nz-button
+          nzType="primary"
+          [disabled]="form.invalid || isLoading"
+          (click)="onSubmit()"
+        >
+          Envoyer
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

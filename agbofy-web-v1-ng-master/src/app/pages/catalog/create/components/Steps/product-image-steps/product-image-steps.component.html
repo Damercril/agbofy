@@ -1,0 +1,63 @@
+<div class="form-padding">
+  <div class="step-title">Image de votre produit ?</div>
+
+  <div class="d-flex-col">
+    <div class="center">
+      <nz-upload
+        class="avatar-uploader"
+        nzName="avatar"
+        nzListType="picture-card"
+        [(nzFileList)]="FileList"
+        [nzShowButton]="FileList.length < 10"
+        [nzPreview]="handlePreview"
+        [nzAccept]="'.jpg, .jpeg, .png'"
+        (nzChange)="handleImageChange($event)"
+        nzMultiple
+      >
+        <ng-container>
+          <span
+            class="upload-icon"
+            nz-icon
+            [nzType]="loading ? 'loading' : 'file-image'"
+          ></span>
+        </ng-container>
+      </nz-upload>
+      <nz-modal
+        [nzVisible]="previewVisible"
+        [nzContent]="modalContentIdentity"
+        [nzFooter]="null"
+        (nzOnCancel)="previewVisible = false"
+      >
+        <ng-template #modalContentIdentity>
+          <img [src]="previewImage" [ngStyle]="{ width: '100%' }" />
+        </ng-template>
+      </nz-modal>
+    </div>
+
+    <div class="flex-right">
+      <div class="w-full">
+        <button nz-button nzType="primary" (click)="goPrevious()">
+          <span nz-icon nzType="arrow-left" nzTheme="outline"></span>
+          Précédent
+        </button>
+
+        <ng-container *ngIf="finalStep">
+          <button
+            nz-button
+            nzType="primary"
+            (click)="goNext()"
+            [nzLoading]="isLoading"
+            [disabled]="isLoading"
+          >
+            Soumettre
+          </button></ng-container
+        >
+        <ng-container *ngIf="!finalStep">
+          <button nz-button nzType="primary" (click)="goNext()">
+            Suivant
+            <span nz-icon nzType="arrow-right" nzTheme="outline"></span></button
+        ></ng-container>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<div class="card cursor-pointer" (click)="navigateDetails()">
+  <div class="top">
+    <div
+      [ngStyle]="{
+        'background-image': 'url(' + pictureUrl + ')'
+      }"
+      class="user-image"
+    ></div>
+  </div>
+
+  <div class="bold">
+    {{ deliveryMan.lastName }} {{ deliveryMan?.firstName }}
+  </div>
+  <div class="flex items-center mt-1 gap-1rem w-100">
+    <span nz-icon nzType="phone" nzTheme="outline"></span>
+    <div>{{ deliveryMan?.phone }}</div>
+  </div>
+
+  <div class="flex items-center mt-1 gap-1rem w-100">
+    <span nz-icon nzType="mail" nzTheme="outline"></span>
+    <div>{{ deliveryMan?.email }}</div>
+  </div>
+
+  <div>
+    <nz-tag nzColor="success">Actif</nz-tag>
+  </div>
+</div>

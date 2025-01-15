@@ -1,0 +1,75 @@
+<div class="loginUi">
+  <div class="contentLogin">
+    <h3 class="title">Connexion Agbofy</h3>
+    <p class="subtile">
+      👋 Bienvenue chez Agbofy ! <br />
+      Connectez-vous pour accéder à toutes nos fonctionnalités incroyables.
+    </p>
+
+    <div class="formGroup">
+      <form
+        nz-form
+        class="login-form"
+        [formGroup]="form"
+        (ngSubmit)="onSubmit()"
+      >
+        <nz-form-item>
+          <nz-form-control nzErrorTip="Veuillez saisir votre email !">
+            <nz-input-group class="inputs" nzPrefixIcon="user">
+              <input
+                type="text"
+                nz-input
+                formControlName="email"
+                placeholder="Entrer votre email"
+              />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-control nzErrorTip="Entrer votre mot de passe!">
+            <nz-input-group
+              class="inputs"
+              nzPrefixIcon="lock"
+              (click)="togglePasswordVisibility()"
+            >
+              <input
+                [type]="passwordFieldType"
+                nz-input
+                formControlName="password"
+                placeholder="Entrer votre mot de passe"
+              />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+        <div nz-row class="login-form-margin">
+          <div nz-col [nzSpan]="24">
+            <a class="login-form-forgot" (click)="goPasswordForgot()"
+              >Mot de passe oublié ?</a
+            >
+          </div>
+        </div>
+        <button
+          nz-button
+          class="login-form-button login-form-margin"
+          [nzType]="'primary'"
+          [nzLoading]="isLoading"
+          [disabled]="isLoading || form.invalid"
+        >
+          Connexion
+        </button>
+        <nz-divider nzText="Ou"></nz-divider>
+
+        <button
+          type="button"
+          nz-button
+          class="comptes login-form-margin"
+          [nzType]="'primary'"
+          [nzLoading]="isLoading"
+          (click)="goRegister()"
+        >
+          Création de compte
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

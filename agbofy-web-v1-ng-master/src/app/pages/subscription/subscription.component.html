@@ -1,0 +1,47 @@
+<h1 class="title">Plans de souscription</h1>
+<div class="container">
+  <div class="offers" *ngFor="let item of offerts">
+    <h2>
+      {{ item.name.fr }} <br />
+      <div class="price">
+        <strong>
+          {{ item.price.price | currency : "" : "symbol-narrow" : "1.0-0" }}
+        </strong>
+        <span style="font-weight: normal; font-size: 10px">/ mois</span>
+      </div>
+    </h2>
+
+    <div class="feature-list-container flex flex-col gap-1rem">
+      <ng-container *ngIf="item.features.length > 0; else emptyList">
+        <div
+          class="flex items-center jc-between"
+          *ngFor="let feature of item.features"
+        >
+          <div>{{ feature.name.fr }}</div>
+          <div>
+            <span
+              nz-icon
+              nzType="check"
+              nzTheme="outline"
+              style="color: green"
+            ></span>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #emptyList>
+        <div class="flex items-center jc-between" *ngFor="let data of EMPTY">
+          <div>{{ data }}</div>
+          <div>x</div>
+        </div>
+      </ng-template>
+    </div>
+
+    <button (click)="initSubcription(item)" class="primary-btn">
+      <ng-container *ngIf="loading">
+        <span nz-icon nzType="loading" nzTheme="outline"></span>
+      </ng-container>
+      <ng-container *ngIf="!loading"> Souscrire </ng-container>
+    </button>
+  </div>
+</div>

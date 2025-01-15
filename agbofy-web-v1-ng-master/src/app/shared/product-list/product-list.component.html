@@ -1,0 +1,40 @@
+<nz-table #basicTable [nzData]="listOfData">
+  <thead>
+    <tr>
+      <th *ngFor="let item of colums" class="bg-white">
+        {{ item.label }}
+      </th>
+      <th class="bg-white">
+        <div class="icon-container">
+          <span nz-icon nzType="more" nzTheme="outline" class="icon"></span>
+        </div>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let data of basicTable.data">
+      <td><img [src]="data.image" alt="product_image" /></td>
+      <td>Produit</td>
+      <td>{{ data.categorie }}</td>
+      <td>{{ data.price }}</td>
+      <td>
+        <div
+          style="
+            width: 15px;
+            height: 15px;
+            background-color: #15d520;
+            border-radius: 50px;
+          "
+        ></div>
+      </td>
+      <td>
+        {{ data.created }}
+      </td>
+      <td>
+        <div class="icon-container">
+          <span nz-icon nzType="more" nzTheme="outline" class="icon"></span>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

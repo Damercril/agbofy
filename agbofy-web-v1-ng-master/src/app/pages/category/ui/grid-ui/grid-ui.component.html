@@ -1,0 +1,7 @@
+<div class="grid-cols-4">
+  <app-categorie-item
+    *ngFor="let item of listOfData"
+    [categorieData]="item"
+    (goDetailsPage)="goDetails(item.id)"
+  ></app-categorie-item>
+</div>

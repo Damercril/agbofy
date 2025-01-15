@@ -1,0 +1,122 @@
+<div class="d-flex flex jc-end mb-1">
+  <button
+    nz-button
+    nzSize="small"
+    nzType="primary"
+    class="primary-btn"
+    (click)="goDashboard()"
+  >
+    Retour
+  </button>
+</div>
+
+<div class="grid-container">
+  <div class="grid-item profile-data">
+    <div class="top">
+      <div class="active_button_container">
+        <span class="active_button">Souscription simple</span>
+      </div>
+    </div>
+
+    <div class="avatar-container">
+      <div
+        class="avatar"
+        [ngStyle]="{
+          'background-image': 'url(' + pictureUrl + ')'
+        }"
+      ></div>
+    </div>
+
+    <div class="cols">
+      <div class="col-item active">
+        <b>Contact </b>
+        <div>{{ merchantUser.phone ? merchantUser.phone : "-" }}</div>
+      </div>
+      <div class="col-item">
+        <b>Nom </b>
+        <div>{{ merchantUser.lastName ? merchantUser.lastName : "-" }}</div>
+      </div>
+      <div class="col-item">
+        <b>Prénom </b>
+        <div *ngIf="merchantUser.firstName">{{ merchantUser.firstName }}</div>
+      </div>
+
+      <div class="col-item">
+        <b>Email </b>
+        <div *ngIf="merchantUser.email">{{ merchantUser.email }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid-item right-data">
+    <div class="grids">
+      <div class="grid-item">
+        <div class="stats">0</div>
+        <label>Total ventes</label>
+      </div>
+      <div class="grid-item">
+        <div class="stats">0</div>
+        <label>Total clients</label>
+      </div>
+    </div>
+
+    <div class="w-full">
+      <div class="title">Mes boutiques</div>
+      <div class="content-table">
+        <nz-table #basicTable [nzData]="shops">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Nom</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let data of basicTable.data">
+              <td>
+                <ng-container *ngIf="data.image">
+                  <div
+                    class="image"
+                    [ngStyle]="{
+                      'background-image': 'url(' + data.image + ')'
+                    }"
+                  ></div
+                ></ng-container>
+
+                <ng-container *ngIf="!data.image">
+                  <div
+                    class="product_picture"
+                    [ngStyle]="{
+                      'background-image':
+                        'url(' + pictureUrl + data?.name?.fr?.slice(0, 2) + ')'
+                    }"
+                  ></div>
+                </ng-container>
+              </td>
+              <td>{{ data.name.fr }}</td>
+              <td>
+                <div class="flex items-center gap-1rem">
+                  <div class="icon-container">
+                    <span
+                      nz-icon
+                      nzType="eye"
+                      nzTheme="outline"
+                      class="icon-no-rotate"
+                    ></span>
+                  </div>
+                  <div class="icon-container">
+                    <span
+                      nz-icon
+                      nzType="edit"
+                      nzTheme="outline"
+                      class="icon-no-rotate"
+                    ></span>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,127 @@
+agbofy_home: /root/agbofy
+
+greeting:
+  message: "hello"
+
+quarkus:
+  log:
+    file:
+      path: ${agbofy_home}/logs/trace.log
+      enable: true
+      format: "%d{HH:mm:ss} %-5p [%c{2.}]] (%t) %s%e%n"
+      rotation:
+        max-file-size: 1M
+        #max-backup-index: 100
+        file-suffix: ".yyyy-MM-dd-hh-mm"
+    level: INFO
+  native:
+    resources:
+      includes: META-INF/resources/publicKey.pem,META-INF/resources/static/*.json,META-INF/resources/*
+  swagger-ui:
+    path: /documentation
+    always-include: true
+    theme: outline
+    title: agbofy API
+    footer: 2023 . NEIBA.IO
+
+  #HTTP
+  http:
+    host: 0.0.0.0
+    limits:
+      max-body-size: 20240K
+    cors:
+      ~: true
+      origins: "*"
+      methods: "*"
+      headers: "*"
+      exposed-headers: "*"
+    port: 8096
+    access-log:
+      enabled: true
+      log-directory: ${agbofy_home}/logs/
+      rotate: true
+      base-file-name: quarkus_http_access
+      log-to-file: true
+  mailer:
+    auth-methods: DIGEST-MD5 CRAM-SHA256 CRAM-SHA1 CRAM-MD5 PLAIN LOGIN
+    from: neiba.technology@gmail.com
+    # The SMTP host
+    host: smtp.gmail.com
+    # The SMTP port
+    port: 587
+    start-tls: REQUIRED
+    # If the SMTP connection requires SSL/TLS
+    #  ssl: true
+    # Your username
+    username: neiba.technology@gmail.com
+    # Your password
+    password: udjz iqxl ddal jscm
+    # By default, in dev mode, the mailer is a mock. This disables the mock and use the configured mailer.
+    mock: false
+mp:
+  jwt:
+    verify:
+      publickey:
+        location: META-INF/resources/publicKey.pem
+  openapi:
+    extensions:
+      smallrye:
+        info:
+          title:
+            ACME: Agbofy store API
+          version:
+            1: 0.0
+          description: Agbofy store API exposes les opérations CRUD pour les ressources de l'application. Depuis la création d'un marchand jusqu'à la gestion des commandes. Agbofy API est une API RESTful qui utilise le format JSON pour les échanges de données. Les opérations CRUD sont exposées via des endpoints HTTP. Les endpoints sont sécurisés par un système de token JWT. Pour plus d'informations sur l'API, veuillez consulter la documentation.
+          contact:
+            email: it@agbofy.fr
+            name: agbofy IT
+            url: https://www.agbofy.fr
+smallrye:
+  jwt:
+    sign:
+      key:
+        location: META-INF/resources/privateKey.pem
+
+app:
+  name: agbofy
+  version: 1.0.0
+  fire_base_config_file: "${agbofy_home}/agbofy-app-firebase-adminsdk-pp0os-86866bc8b5.json"
+  base_assets_folder: "${agbofy_home}/static/"
+  slack_token: ""
+  external-app:
+    base_api_link: "https://www.agbofy.com/api/v1/"
+    version: 24
+    token: "w97PNmCe02vMKfPbmpil5cCxaSg"
+  api:
+    base_link: https://api.agbofy.com/
+    version: 1.0.0
+  dashboard:
+    base_link: https://shop.agbofy.com/
+    version: 1.0.0
+  cloudinary:
+    cloud_name: neiba-io
+    api_key: 812215884427252
+    api_secret: Pryev5HDHxNNg6jMbpC_ze4VfBQ
+    folder: "agbofy/production"
+  rethink-db:
+    name: agbofy
+    address: localhost
+    port: 28015
+    user: admin
+    #user: neiba
+    password:
+    #password: 403BuQgU6HTkUnc7MMgR
+  zip-code-stack-config:
+    keys: 0099099090
+    link: https://api.zipcodestack.com/v1/search?country=fr
+  payment-gateway:
+    #app-id: 266421
+    #app-key: 54700046359c6ce630bd042.14941532
+    #secret: 153270304163189b36474269.92716096
+    #app-id: 266421
+    #app-key: 54700046359c6ce630bd042.14941532
+    #secret: 153270304163189b36474269.92716096
+    app-id: 796729
+    app-key: 19446959185d513abfdce7c0.66141735
+    secret: 561302471641b055cd581a3.26847352
+    base-url: https://api.cinetpay.com/v1/

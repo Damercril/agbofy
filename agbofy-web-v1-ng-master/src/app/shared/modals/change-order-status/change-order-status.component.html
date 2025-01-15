@@ -1,0 +1,114 @@
+<div>
+  <form [formGroup]="form" class="p-2">
+    <nz-row nzGutter="24">
+      <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24" *ngIf="displayError">
+        <div class="text-center error-text">
+          {{ errorMessage }}
+        </div>
+      </nz-col>
+
+      <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label class="label" nzRequired>Statut</nz-form-label>
+            <nz-input-group class="" style="margin-top: 0.5rem">
+            </nz-input-group>
+            <nz-select
+              nzShowSearch
+              nzAllowClear
+              nzPlaceHolder="Choisir le statut"
+              formControlName="status"
+            >
+              <nz-option
+                nzLabel="Accepter la commande"
+                [nzValue]="'ACCEPTED'"
+              ></nz-option>
+              <nz-option
+                nzLabel="Rejeter la commande"
+                [nzValue]="'CANCEL'"
+              ></nz-option>
+            </nz-select> </nz-form-control
+        ></nz-form-item>
+      </nz-col>
+
+      <ng-container *ngIf="haveAccepted">
+        <!-- <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+          <div class="price_containers">
+            <div
+              class="price-item"
+              *ngFor="let item of DEFAULT_PRICE"
+              (click)="setDefaultPrice(item)"
+            >
+              {{ item | currency : "" : "symbol-narrow" : "1.0-0" }}
+            </div>
+          </div>
+        </nz-col> -->
+        <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+          <nz-form-item>
+            <nz-form-control>
+              <nz-form-label class="label" nzRequired>Montant</nz-form-label>
+              <nz-input-group class="" style="margin-top: 0.5rem">
+                <input nz-input formControlName="amount" />
+              </nz-input-group> </nz-form-control
+          ></nz-form-item>
+        </nz-col>
+
+        <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+          <nz-form-item>
+            <nz-form-control>
+              <nz-form-label class="label" nzRequired
+                >Date de livraison</nz-form-label
+              >
+              <nz-input-group class="" style="margin-top: 0.5rem">
+                <nz-date-picker
+                  formControlName="deliveryDate"
+                  [nzDisabledDate]="disabledDate"
+                  nzFormat="dd/MM/yyyy"
+                  formControlName="deliveryDate"
+                  (ngModelChange)="onDateChange($event)"
+                  class="ant-input"
+                ></nz-date-picker>
+              </nz-input-group> </nz-form-control
+          ></nz-form-item>
+        </nz-col>
+      </ng-container>
+
+      <ng-container *ngIf="haveAccepted !== null && haveAccepted === false">
+        <nz-col [nzSpan]="24" [nzXs]="24" [nzMd]="24">
+          <nz-form-item>
+            <nz-form-control>
+              <nz-form-label class="label" nzRequired
+                >Raison d'annulation</nz-form-label
+              >
+              <nz-input-group class="" style="margin-top: 0.5rem">
+                <textarea
+                  formControlName="reason"
+                  nz-input
+                  placeholder="Raison ..."
+                  [nzAutosize]="{ minRows: 8, maxRows: 20 }"
+                ></textarea>
+              </nz-input-group> </nz-form-control
+          ></nz-form-item>
+        </nz-col>
+      </ng-container>
+    </nz-row>
+  </form>
+
+  <div class="border-top">
+    <div class="footer flex jc-between">
+      <button nz-button nzShape="round" (click)="onCancel()">Annuler</button>
+      <button
+        nz-button
+        nzType="primary"
+        nzShape="round"
+        (click)="onSubmit()"
+        nzType="primary"
+        class="primary-btn"
+        [nzLoading]="isLoading"
+        [disabled]="isLoading || form.invalid"
+      >
+        Confirmer
+      </button>
+    </div>
+  </div>
+</div>

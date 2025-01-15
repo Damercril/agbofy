@@ -1,0 +1,49 @@
+<form [formGroup]="form" class="form-padding">
+  <div class="contentNameCreate">
+    <h5>Saisissez le descriptif de votre catégorie</h5>
+    <div class="d-flex-col">
+      <label for="" class="mb-1">Description</label>
+
+      <textarea
+        formControlName="description"
+        nz-input
+        class="form-input"
+        placeholder="Description..."
+        [nzAutosize]="{ minRows: 5, maxRows: 20 }"
+      ></textarea>
+      <div class="flex-right">
+        <div class="text-counter">22/250</div>
+
+        <div class="w-full">
+          <button nz-button nzType="primary" (click)="goPrevious()">
+            <span nz-icon nzType="arrow-left" nzTheme="outline"></span>
+            Précédent
+          </button>
+
+          <ng-container *ngIf="!isFinalStep">
+            <button
+              nz-button
+              nzType="primary"
+              [disabled]="form.invalid"
+              (click)="goNextStep()"
+            >
+              Suivant
+              <span nz-icon nzType="arrow-right" nzTheme="outline"></span>
+            </button>
+          </ng-container>
+
+          <ng-container *ngIf="isFinalStep">
+            <button
+              nz-button
+              nzType="primary"
+              [disabled]="form.invalid"
+              (click)="goNextStep()"
+            >
+              Mettre à jour
+            </button>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

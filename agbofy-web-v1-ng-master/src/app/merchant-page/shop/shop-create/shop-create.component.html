@@ -1,0 +1,129 @@
+<div class="flex flex-end jc-end items-end mb-1">
+  <nz-tag class="rounded-sm cursor-pointer" (click)="goDashboard()"
+    >Retour</nz-tag
+  >
+</div>
+
+<form [formGroup]="form" class="contentParams">
+  <div class="contentModif">
+    <div class="config">
+      <h4 style="font-weight: bold">Information principal</h4>
+
+      <div class="splashColor">
+        <div class="uplud mt-1">
+          <nz-upload
+            nzListType="picture-card"
+            [(nzFileList)]="fileLogoList"
+            [nzShowButton]="fileLogoList.length < 1"
+            [nzPreview]="handleLogoPreview"
+            [nzAccept]="'.jpg, .jpeg, .png'"
+            (nzChange)="handleLogoChange($event)"
+          >
+            <div class="flex items-center">
+              <span
+                nz-icon
+                nzType="upload"
+                nzTheme="outline"
+                class="upload-icon"
+              ></span>
+            </div>
+          </nz-upload>
+          <nz-modal
+            [nzVisible]="previewLogoVisivile"
+            [nzContent]="modalContent"
+            [nzFooter]="null"
+            (nzOnCancel)="previewLogoVisivile = false"
+          >
+            <ng-template #modalContent>
+              <img [src]="previewFaviconImage" [ngStyle]="{ width: '100%' }" />
+            </ng-template>
+          </nz-modal>
+        </div>
+
+        <!-- <div class="colors-settings">
+          <app-color-picker
+            [label]="'Couleur de fond de  l\'écran de démarrage'"
+            [default]="defaultSplashScreenSurfaceColor"
+            (interfaceColorChange)="onSplashScreenBackgroundColorChange($event)"
+          ></app-color-picker>
+          <app-color-picker
+            (interfaceColorChange)="onSplashScreenTextColorChange($event)"
+            [label]="'Couleur du texte de l\'écran de démarrage'"
+            [default]="defaultSplashScreenTextColor"
+          ></app-color-picker>
+        </div> -->
+      </div>
+
+      <div class="changeInfo">
+        <nz-row [nzGutter]="24">
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control
+                nzErrorTip="Veuillez saisir le nom de votre boutique "
+              >
+                <nz-form-label class="label" nzRequired
+                  >Nom de la boutique</nz-form-label
+                >
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+                <input
+                  nz-input
+                  formControlName="name"
+                  placeholder="Boutique exemple"
+                  class="form-input"
+                  type="text" /></nz-form-control
+            ></nz-form-item>
+          </nz-col>
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control
+                nzErrorTip="Veuillez saisir le contact de votre boutique "
+              >
+                <nz-form-label class="label" nzRequired
+                  >Contact de la boutique</nz-form-label
+                >
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+                <input
+                  nz-input
+                  formControlName="phone"
+                  placeholder="0022599884433"
+                  class="form-input"
+                  type="text" /></nz-form-control
+            ></nz-form-item>
+          </nz-col>
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control nzErrorTip=" ">
+                <nz-form-label class="label"
+                  >Description de la boutique</nz-form-label
+                >
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+
+                <textarea
+                  nz-input
+                  placeholder=""
+                  formControlName="about"
+                  [nzAutosize]="{ minRows: 9, maxRows: 30 }"
+                  class="form-input"
+                ></textarea></nz-form-control
+            ></nz-form-item>
+          </nz-col>
+        </nz-row>
+      </div>
+    </div>
+  </div>
+</form>
+
+<div class="flex jc-center mt-1 pt-1 items-end mb-1" style="padding-top: 1rem">
+  <button
+    nz-button
+    nzShape="round"
+    [disabled]="form.invalid || isLoading"
+    [nzLoading]="isLoading"
+    (click)="onSubmit()"
+  >
+    Créer ma boutique
+  </button>
+</div>

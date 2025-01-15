@@ -1,0 +1,10 @@
+package com.neiba.tech.data.enums;
+
+public enum OTP_OPERATION_TYPE {
+    REINITIALIZE_PASSWORD,
+    CONFIRM_EMAIL,
+    CONFIRM_ORDER,
+    CONFIRM_PHONE,
+    CONFIRM_DELIVERY,
+    CONFIRM_PAYMENT
+}

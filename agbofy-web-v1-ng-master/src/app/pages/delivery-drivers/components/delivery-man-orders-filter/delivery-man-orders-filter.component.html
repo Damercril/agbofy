@@ -1,0 +1,53 @@
+<div class="main">
+  <nz-table
+    #columnTable
+    nzBordered
+    [nzData]="listOfData"
+    [nzShowPagination]="false"
+    [nzLoading]="isLoading"
+  >
+    <thead>
+      <tr>
+        @for (item of colums; track $index) {
+        <th nzLeft nzWidth="20">
+          {{ item.label }}
+        </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (data of columnTable.data; track $index) {
+      <tr (click)="onDetails(data.id)">
+        <td nzLeft>
+          <div>
+            <div>{{ data.client.firstName }} {{ data.client.lastName }}</div>
+
+            <div>{{ data.client.phone }}</div>
+          </div>
+        </td>
+
+        <td>{{ data.paymentMethode }}</td>
+
+        <td>
+          <nz-tag [nzColor]="(data.status | orderStatus).color">{{
+            (data.status | orderStatus).label
+          }}</nz-tag>
+        </td>
+      </tr>
+      }
+    </tbody> </nz-table
+  ><nz-col [nzFlex]="1" [nzXs]="24" class="pagination-link">
+    <nz-pagination
+      (nzPageIndexChange)="onPageIndexChange($event)"
+      (nzPageSizeChange)="onPageSizeChange($event)"
+      [nzPageIndex]="pageIndex"
+      [nzPageSizeOptions]="pageSizeOptions"
+      [nzPageSize]="pageSize"
+      [nzResponsive]="true"
+      [nzSize]="'small'"
+      [nzTotal]="total"
+      class="weni-float-right"
+      nzShowSizeChanger
+    ></nz-pagination>
+  </nz-col>
+</div>

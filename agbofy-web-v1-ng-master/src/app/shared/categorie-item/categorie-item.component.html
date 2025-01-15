@@ -1,0 +1,25 @@
+<div class="card pos-r" (click)="goDetails()">
+  <div class="top">
+    <ng-container *ngIf="categorieData.image">
+      <div
+        class="image"
+        [ngStyle]="{
+          'background-image': 'url(' + categorieData.image + ')'
+        }"
+      ></div
+    ></ng-container>
+
+    <ng-container *ngIf="!categorieData.image">
+      <div
+        *ngIf="categorieData.name.fr"
+        class="shop_picture"
+        [ngStyle]="{
+          'background-image':
+            'url(' + pictureUrl + categorieData.name.fr.slice(0, 2) + ')'
+        }"
+      ></div>
+    </ng-container>
+  </div>
+
+  <b class="font-md"> {{ categorieData.name.fr }}</b>
+</div>

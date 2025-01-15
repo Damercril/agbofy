@@ -1,0 +1,55 @@
+//Lien actif
+
+.link-active {
+  background-color: rgba(255, 124, 65, 1);
+  border-radius: 15px;
+  color: #fff;
+
+  .icon-container {
+    background-color: #fff;
+    span {
+      color: #000;
+    }
+  }
+}
+
+.link-inactive {
+  color: rgba(56, 52, 64, 1);
+}
+
+.link-active,
+.link-inactive {
+  .icon-container {
+    border-radius: 8px;
+
+    padding: 0.3rem;
+    height: 30px;
+    width: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+      width: 30px;
+      height: 30px;
+    }
+  }
+
+  &:hover {
+    background-color: rgba(255, 124, 65, 1);
+    border-radius: 15px;
+    .icon-container {
+      background-color: #fff;
+      span {
+        color: #000;
+      }
+    }
+    color: #fff;
+  }
+}
+.p-1 {
+  padding: 0.8rem !important;
+}
+.active {
+  display: none;
+}

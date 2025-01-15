@@ -1,0 +1,238 @@
+<div class="modal-container">
+  <div class="p-1">
+    <header>
+      <div>
+        <h1>Publier votre application</h1>
+        <p>Configurer votre application avant de la publier.</p>
+      </div>
+
+      <app-publish-app-stepper [step]="step"></app-publish-app-stepper>
+
+      <div class="text-error text-center">
+        {{
+          formError
+            ? "* Veuillez remplir tout les champs précédés d'une étoile"
+            : ""
+        }}
+      </div>
+
+      <div>
+        <div class="card">
+          <form [formGroup]="form" class="contentInfo">
+            <nz-row [nzGutter]="24">
+              <ng-container *ngIf="step === 1">
+                <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+                  <div>
+                    <label class="mb-1">Logo (512x512)</label>
+                    <nz-upload
+                      nzListType="picture-card"
+                      [(nzFileList)]="fileList"
+                      [nzShowButton]="fileList.length < 1"
+                      [nzPreview]="handlePreview"
+                      [nzAccept]="'.jpg, .jpeg, .png'"
+                      (nzChange)="handleImageChange($event)"
+                    >
+                      <img
+                        src="/assets/images/Image.svg"
+                        class="upload-image"
+                        alt="image-upload"
+                      />
+                    </nz-upload>
+                    <nz-modal
+                      [nzVisible]="previewVisible"
+                      [nzContent]="modalContent"
+                      [nzFooter]="null"
+                      (nzOnCancel)="previewVisible = false"
+                    >
+                      <ng-template #modalContent>
+                        <img
+                          [src]="previewImage"
+                          [ngStyle]="{ width: '100%' }"
+                        />
+                      </ng-template>
+                    </nz-modal></div
+                ></nz-col>
+
+                <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+                  <div>
+                    <label class="mb-1"
+                      >Affiches de promotion (1024x500 - Écran téléphone
+                      android: 430x932 et tablette : 1080x1080)</label
+                    >
+                    <nz-upload
+                      nzListType="picture-card"
+                      [(nzFileList)]="screenshotFileList"
+                      [nzShowButton]="screenshotFileList.length < 1"
+                      [nzPreview]="handlePreviewScreenShots"
+                      [nzAccept]="'.jpg, .jpeg, .png'"
+                      (nzChange)="handleChangeScreenShots($event)"
+                      class="upload-promotion"
+                      [nzAction]="undefined"
+                    >
+                      <div>
+                        <img
+                          src="/assets/images/Image.svg"
+                          class="upload-image"
+                          alt="image-upload"
+                        />
+                      </div>
+                    </nz-upload>
+                    <nz-modal
+                      [nzVisible]="previewScreenShotsVisible"
+                      [nzContent]="modalContentIdentity"
+                      [nzFooter]="null"
+                      (nzOnCancel)="previewScreenShotsVisible = false"
+                    >
+                      <ng-template #modalContentIdentity>
+                        <img
+                          [src]="previewImage"
+                          [ngStyle]="{ width: '100%' }"
+                        />
+                      </ng-template>
+                    </nz-modal></div
+                ></nz-col>
+              </ng-container>
+
+              <ng-container *ngIf="step === 2">
+                <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+                  <nz-form-item>
+                    <nz-form-control
+                      nzErrorTip="Veuillez saisir le nom de l'application"
+                    >
+                      <nz-form-label class="label" nzRequired
+                        >Nom de l'application (play store/apple
+                        store)</nz-form-label
+                      >
+                      <nz-input-group class="" style="margin-top: 0.5rem">
+                        <input
+                          nz-input
+                          formControlName="name"
+                          class="form-input"
+                          type="text"
+                          (input)="onNameChange($event)"
+                        />
+                      </nz-input-group>
+
+                      <div class="feedback">{{ nameCharacterCount }}/30</div>
+                    </nz-form-control></nz-form-item
+                  >
+                </nz-col>
+                <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+                  <nz-form-item>
+                    <nz-form-control
+                      nzErrorTip="Veuillez saisir la description l'application"
+                    >
+                      <nz-form-label class="label" nzRequired
+                        >Brève description</nz-form-label
+                      >
+                      <nz-input-group class="" style="margin-top: 0.5rem">
+                        <textarea
+                          class="form-input"
+                          nz-input
+                          formControlName="resume"
+                          placeholder="Brève description..."
+                          [nzAutosize]="{ minRows: 4, maxRows: 40 }"
+                          (input)="onResumeChange($event)"
+                        ></textarea>
+                      </nz-input-group>
+                      <div class="feedback">{{ resumeCharacterCount }}/80</div>
+                    </nz-form-control></nz-form-item
+                  >
+                </nz-col>
+                <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+                  <nz-form-item>
+                    <nz-form-control
+                      nzErrorTip="Veuillez saisir la description l'application"
+                    >
+                      <nz-form-label class="label" nzRequired
+                        >Description complète</nz-form-label
+                      >
+                      <nz-input-group class="" style="margin-top: 0.5rem">
+                        <textarea
+                          class="form-input"
+                          nz-input
+                          formControlName="description"
+                          placeholder="Description..."
+                          [nzAutosize]="{ minRows: 8, maxRows: 40 }"
+                          (input)="onDescriptionChange($event)"
+                        ></textarea>
+                      </nz-input-group>
+                      <div class="feedback">
+                        {{ descriptionCharacterCount }}/4000
+                      </div>
+                    </nz-form-control></nz-form-item
+                  >
+                </nz-col>
+              </ng-container>
+
+              <ng-container *ngIf="step == 3">
+                <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+                  <h1>Important</h1>
+
+                  <p class="text-justify">
+                    Nous allons soumettre votre application sur les différents
+                    magasins d'applications tels que le Play Store et l'Apple
+                    Store. Cette démarche peut prendre un certain temps, mais ne
+                    vous inquiétez pas : vous recevrez un e-mail pour vous tenir
+                    informé de l'état de la soumission. Une fois le processus de
+                    soumission terminé, vous pourrez partager votre application
+                    avec le monde entier. Nous vous remercions de votre patience
+                    et sommes impatients de voir votre application atteindre un
+                    public plus large.
+                  </p>
+                </nz-col>
+
+                <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+                  <nz-form-item>
+                    <nz-form-control
+                      nzErrorTip="Veuillez saisir la description l'application"
+                    >
+                      <nz-form-label class="label"
+                        >Nous laisser un commentaire</nz-form-label
+                      >
+                      <nz-input-group class="" style="margin-top: 0.5rem">
+                        <textarea
+                          class="form-input"
+                          nz-input
+                          formControlName="comment"
+                          placeholder="Commentaire..."
+                          [nzAutosize]="{ minRows: 8, maxRows: 40 }"
+                        ></textarea>
+                      </nz-input-group> </nz-form-control
+                  ></nz-form-item>
+                </nz-col>
+              </ng-container>
+            </nz-row>
+          </form>
+        </div>
+
+        <ng-template #uploadImage>
+          <img src="/assets/images/Image.svg" alt="image-upload" />
+        </ng-template>
+      </div>
+    </header>
+  </div>
+
+  <div class="border-t-1">
+    <div class="flex items-center jc-between p-1">
+      <button
+        class="rounded-sm"
+        [nzLoading]="isLoading"
+        nz-button
+        (click)="onClose()"
+      >
+        {{ step === 1 ? "Annuler" : "Précédent" }}
+      </button>
+
+      <button
+        [nzType]="'primary'"
+        [nzLoading]="isLoading"
+        class="btn-primary"
+        (click)="onSubmit()"
+        nz-button
+      >
+        {{ step < 3 ? "Suivant" : "Soumettre ma publication" }}
+      </button>
+    </div>
+  </div>
+</div>

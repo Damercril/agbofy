@@ -1,0 +1,46 @@
+<div class="card">
+  <h1>Pourquoi supprimes tu ton compte ?</h1>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt vero enim
+    labore quibusdam ipsam eligendi quas expedita cupiditate placeat molestiae
+    aliquid repellat libero mollitia necessitatibus quidem veniam nobis, id
+    fuga!
+  </p>
+
+  <div class="flex flex-col gap-1rem mt-1">
+    <div
+      class="flex-item flex items-center jc-between"
+      *ngFor="let item of TEXTS"
+    >
+      <div>
+        {{ item }}
+      </div>
+      <div><input type="radio" nz-input /></div>
+    </div>
+  </div>
+
+  <div>
+    <form>
+      <h1>Recommandations</h1>
+      <div>{{ RECOMMANDATION_TEXT }}</div>
+
+      <textarea
+        nz-input
+        placeholder="Recommandations..."
+        [nzAutosize]="{ minRows: 8, maxRows: 40 }"
+      ></textarea>
+    </form>
+  </div>
+
+  <div class="flex items-center jc-center mt-1">
+    <button
+      [nzType]="'primary'"
+      [nzLoading]="isLoading"
+      class="btn-primary"
+      (click)="onSubmit()"
+      nz-button
+    >
+      Continuer
+    </button>
+  </div>
+</div>

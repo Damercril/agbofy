@@ -1,0 +1,15 @@
+<div
+  class="camera-icon-container"
+  [class.roundButton]="haveText"
+  (click)="openFileInput()"
+>
+  <span nz-icon [nzType]="icon" nzTheme="outline"></span>
+  <!-- <span *ngIf="haveText">Modifier l'image</span> -->
+</div>
+<input
+  type="file"
+  #fileInput
+  style="display: none"
+  (change)="handleFileInput($event)"
+  accept="image/*"
+/>

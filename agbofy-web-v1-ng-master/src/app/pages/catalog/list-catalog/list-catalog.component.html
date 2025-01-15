@@ -1,0 +1,21 @@
+<app-top-navigation
+  (toggleView)="toggleViewMode($event)"
+  (onNavigateCreate)="goCreate($event)"
+  (onFilterByCategories)="onSelectCategory($event)"
+  [activeMode]="displayMode"
+  [currentCategory]="currentCategory"
+  [showDeviceButton]="false"
+  (toggleEmulator)="toggleEmulator($event)"
+  (onSearch)="handleSearch($event)"
+></app-top-navigation>
+
+<div class="card mt-2" *ngIf="displayMode === 'LIST'">
+  <app-table-ui
+    [currentSearch]="currentSearch"
+    [currentCategory]="currentCategory"
+    (onNavigateEditPage)="goEdit($event)"
+  ></app-table-ui>
+</div>
+<div class="mt-2 p-1" *ngIf="displayMode === 'GRID'">
+  <app-grid-ui [currentSearch]="currentSearch"></app-grid-ui>
+</div>

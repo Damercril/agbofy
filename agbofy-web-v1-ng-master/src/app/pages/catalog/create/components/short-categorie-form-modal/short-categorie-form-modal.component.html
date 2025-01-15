@@ -1,0 +1,62 @@
+<div>
+  <form [formGroup]="form" class="p-2">
+    <nz-row nzGutter="24">
+      <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+        <nz-form-item>
+          <nz-form-control nzErrorTip="Le nom de la catégorie est requise">
+            <nz-form-label class="label">Image</nz-form-label>
+            <nz-input-group class="" style="margin-top: 0.5rem">
+              <nz-upload
+                nzListType="picture-card"
+                [(nzFileList)]="fileList"
+                [nzShowButton]="fileList.length < 1"
+                [nzPreview]="handlePreview"
+                (nzChange)="handleChange($event)"
+                nzAccept=".jpg,.png,.jpeg"
+              >
+                <ng-container>
+                  <i class="upload-icon"></i>
+                  <div class="ant-upload-text">
+                    <img
+                      class="miniImg"
+                      src="/assets/images/Image.svg"
+                      alt=""
+                    />
+                  </div>
+                </ng-container>
+                <img style="width: 100%" />
+              </nz-upload>
+            </nz-input-group> </nz-form-control
+        ></nz-form-item>
+      </nz-col>
+
+      <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+        <nz-form-item>
+          <nz-form-control nzErrorTip="Le nom de la catégorie est requise">
+            <nz-form-label class="label" nzRequired>Catégorie</nz-form-label>
+            <nz-input-group class="" style="margin-top: 0.5rem">
+              <input class="form-input" nz-input formControlName="name" />
+            </nz-input-group> </nz-form-control
+        ></nz-form-item>
+      </nz-col>
+    </nz-row>
+  </form>
+
+  <div class="border-top">
+    <div class="footer flex jc-between">
+      <button nz-button nzShape="round" (click)="onCancel()">Annuler</button>
+      <button
+        nz-button
+        nzType="primary"
+        nzShape="round"
+        (click)="onSubmit()"
+        nzType="primary"
+        class="primary-btn"
+        [nzLoading]="isLoading"
+        [disabled]="isLoading || form.invalid"
+      >
+        Confirmer
+      </button>
+    </div>
+  </div>
+</div>

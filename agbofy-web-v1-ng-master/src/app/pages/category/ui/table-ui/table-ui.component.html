@@ -1,0 +1,64 @@
+<nz-table
+  #basicTable
+  [nzData]="listOfData"
+  [nzLoading]="isLoading"
+  #columnTable
+  [nzData]="listOfData"
+  [nzScroll]="{ x: '1100px' }"
+  [nzShowPagination]="false"
+>
+  <thead>
+    <tr>
+      <th *ngFor="let item of colums" [nzWidth]="item.width">
+        {{ item.label }}
+      </th>
+      <th nzWidth="150px">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let data of basicTable.data">
+      <td>
+        <ng-container *ngIf="data.image">
+          <div
+            class="image"
+            [ngStyle]="{
+              'background-image': 'url(' + data.image + ')'
+            }"
+          ></div>
+        </ng-container>
+
+        <ng-container *ngIf="!data.image">
+          <img src="assets/images/placeholder.png" alt="default product" />
+        </ng-container>
+      </td>
+      <td>{{ data.name.fr }}</td>
+      <td>
+        <div class="d-flex flex items-center gap-1rem">
+          <div class="icon-container" (click)="goDetails(data.id)">
+            <span nz-icon nzType="eye" nzTheme="outline" class="icon"></span>
+          </div>
+          <div class="icon-container" (click)="goEdit(data.id)">
+            <span nz-icon nzType="edit" nzTheme="outline" class="icon"></span>
+          </div>
+          <div class="icon-container" (click)="onDelete(data.id)">
+            <span nz-icon nzType="delete" nzTheme="outline" class="icon"></span>
+          </div>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+<nz-col [nzFlex]="1" [nzXs]="24" class="pagination-link">
+  <nz-pagination
+    (nzPageIndexChange)="onPageIndexChange($event)"
+    (nzPageSizeChange)="onPageSizeChange($event)"
+    [nzPageIndex]="pageIndex"
+    [nzPageSizeOptions]="pageSizeOptions"
+    [nzPageSize]="pageSize"
+    [nzResponsive]="true"
+    [nzSize]="'small'"
+    [nzTotal]="total"
+    class="weni-float-right"
+    nzShowSizeChanger
+  ></nz-pagination>
+</nz-col>

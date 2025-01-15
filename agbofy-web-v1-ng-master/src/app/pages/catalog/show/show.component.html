@@ -1,0 +1,65 @@
+<div class="content card">
+  <div class="top">
+    <div
+      class="image pos-r"
+      [ngStyle]="{
+        'background-image': 'url(' + pictureUrl + ')'
+      }"
+    >
+      <app-file-upload-button
+        (fileSelected)="onFileSelected($event)"
+      ></app-file-upload-button>
+    </div>
+    <div class="form">
+      <div class="input-first">
+        <div class="element-left">
+          <h4>{{ catalog.name.fr }}</h4>
+
+          <p>
+            Catégorie: <strong>{{ catalog.mainCategory.name.fr }}</strong>
+          </p>
+          <p>
+            Prix:
+            <strong>{{
+              catalog.price | currency : "" : "symbol-narrow" : "1.0-0"
+            }}</strong>
+          </p>
+          <p>
+            Quantité disponible:
+            <strong>
+              {{ catalog.quantity }}
+            </strong>
+          </p>
+          <p style="color: gray">
+            {{ catalog.description.fr }}
+          </p>
+        </div>
+        <div class="element-right">
+          <button
+            nz-button
+            nzType="primary"
+            [nzLoading]="isLoading"
+            [disabled]="isLoading"
+            (click)="goEdit()"
+          >
+            Modifier
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mt-1">
+  <div class="title border-b">Gallerie</div>
+
+  <div class="preview-area-container">
+    <div
+      class="preview-item"
+      *ngFor="let item of catalog.images"
+      [ngStyle]="{
+        'background-image': 'url(' + item + ')'
+      }"
+    ></div>
+  </div>
+</div>

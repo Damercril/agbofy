@@ -1,0 +1,31 @@
+<div class="card" (click)="onDetails()">
+  <div class="top">
+    <div
+      *ngIf="catalogData.images"
+      class="product-image"
+      [ngStyle]="{
+        'background-image': 'url(' + pictureUrl + ')'
+      }"
+    ></div>
+    <div
+      *ngIf="!catalogData.images"
+      class="product-image"
+      [ngStyle]="{
+        'background-image': 'url(assets/images/placeholder.png)'
+      }"
+    ></div>
+  </div>
+  <div class="flex flex-col jc-center items-center">
+    <b>{{ catalogData.name.fr }}</b>
+    <span class="price">
+      <ng-container *ngIf="catalogData.price">
+        {{ catalogData.price | currency : "" : "symbol-narrow" : "1.0-0" }}
+      </ng-container>
+      <ng-container *ngIf="!catalogData.price"> - </ng-container>
+    </span>
+
+    <div>
+      <nz-tag>{{ catalogData.mainCategory.name.fr }}</nz-tag>
+    </div>
+  </div>
+</div>

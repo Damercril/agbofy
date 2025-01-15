@@ -1,0 +1,28 @@
+<div class="box">
+  <div class="icon-container">
+    <span nz-icon nzType="check" nzTheme="outline"></span>
+  </div>
+
+  <div class="title" *ngIf="!title; else customTitle">
+    Félicitation, votre boutique a été ajoutée !
+  </div>
+  <ng-template #customTitle>
+    <div class="title">{{ title }}</div>
+  </ng-template>
+
+  <p *ngIf="!description; else customDescription">
+    Nous sommes ravis de vous accueillir parmi nos membres. Notre souhait le
+    plus sincère est que vous passiez un moment agréable avec nous et que nous
+    puissions vous accompagner afin d'optimiser la visibilité de votre boutique.
+  </p>
+  <ng-template #customDescription>
+    <p>{{ description }}</p>
+  </ng-template>
+
+  <div class="flex jc-center gap-1rem">
+    <button nz-button (click)="onClose()">Fermer</button>
+    <button nz-button class="primary-btn" (click)="onSubmit()">
+      Continuer
+    </button>
+  </div>
+</div>

@@ -1,0 +1,653 @@
+<div class="flex flex-end jc-end items-end mb-1">
+  <nz-tag class="rounded-sm cursor-pointer" (click)="goDashboard()"
+    >Retour</nz-tag
+  >
+</div>
+
+<form [formGroup]="form" class="contentParams">
+  <div class="contentModif">
+    <div class="config">
+      <h4 style="font-weight: bold">Information principal</h4>
+
+      <div class="splashColor">
+        <div class="uplud">
+          <nz-upload
+            nzListType="picture-card"
+            [(nzFileList)]="fileList"
+            [nzShowButton]="fileList.length < 1"
+            [nzPreview]="handlePreview"
+            [nzAccept]="'.jpg, .jpeg, .png'"
+            (nzChange)="handleImageChange($event)"
+          >
+            <div>
+              <span
+                nz-icon
+                nzType="upload"
+                nzTheme="outline"
+                class="upload-icon"
+              ></span>
+            </div>
+          </nz-upload>
+          <nz-modal
+            [nzVisible]="previewVisible"
+            [nzContent]="modalContent"
+            [nzFooter]="null"
+            (nzOnCancel)="previewVisible = false"
+          >
+            <ng-template #modalContent>
+              <img [src]="previewImage" [ngStyle]="{ width: '100%' }" />
+            </ng-template>
+          </nz-modal>
+        </div>
+
+        <div class="colors-settings">
+          <app-color-picker
+            [label]="'Couleur de fond de  l\'écran de démarrage'"
+            [default]="defaultSplashScreenSurfaceColor"
+            (interfaceColorChange)="onSplashScreenBackgroundColorChange($event)"
+          ></app-color-picker>
+          <app-color-picker
+            (interfaceColorChange)="onSplashScreenTextColorChange($event)"
+            [label]="'Couleur du texte de l\'écran de démarrage'"
+            [default]="defaultSplashScreenTextColor"
+          ></app-color-picker>
+        </div>
+      </div>
+
+      <div class="changeInfo">
+        <nz-row [nzGutter]="24">
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control
+                nzErrorTip="Veuillez saisir le nom de votre boutique "
+              >
+                <nz-form-label class="label" nzRequired
+                  >Nom de la boutique</nz-form-label
+                >
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+                <input
+                  nz-input
+                  formControlName="name"
+                  placeholder="Boutique exemple"
+                  class="form-input"
+                  type="text" /></nz-form-control
+            ></nz-form-item>
+          </nz-col>
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control
+                nzErrorTip="Veuillez saisir le contact de votre boutique "
+              >
+                <nz-form-label class="label" nzRequired
+                  >Contact de la boutique</nz-form-label
+                >
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+                <input
+                  nz-input
+                  formControlName="phone"
+                  placeholder="0022599884433"
+                  class="form-input"
+                  type="text" /></nz-form-control
+            ></nz-form-item>
+          </nz-col>
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control nzErrorTip=" ">
+                <nz-form-label class="label"
+                  >Description de la boutique</nz-form-label
+                >
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+
+                <textarea
+                  nz-input
+                  placeholder=""
+                  formControlName="about"
+                  [nzAutosize]="{ minRows: 9, maxRows: 30 }"
+                  class="form-input"
+                ></textarea></nz-form-control
+            ></nz-form-item>
+          </nz-col>
+
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control>
+                <nz-form-label class="label">Text copiryght</nz-form-label>
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+                <input
+                  nz-input
+                  formControlName="copyRightText"
+                  class="form-input"
+                  type="text" /></nz-form-control
+            ></nz-form-item>
+          </nz-col>
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control>
+                <nz-form-label class="label">Langue du site</nz-form-label>
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+                <nz-select
+                  nzShowSearch
+                  nzAllowClear
+                  nzPlaceHolder="Choisir la langue"
+                >
+                  <nz-option nzLabel="Francais" nzValue="FR"></nz-option>
+                </nz-select> </nz-form-control
+            ></nz-form-item>
+          </nz-col>
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control>
+                <nz-form-label class="label">Monnaie du site</nz-form-label>
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+                <nz-select
+                  nzShowSearch
+                  nzAllowClear
+                  nzPlaceHolder="Choisir la monnaie"
+                  formControlName="currency"
+                >
+                  <nz-option nzLabel="XOF" nzValue="XOF"></nz-option>
+                </nz-select> </nz-form-control
+            ></nz-form-item>
+          </nz-col>
+
+          <nz-col nzSpan="24" [nzXs]="24" [nzMd]="24">
+            <nz-form-item>
+              <nz-form-control nzErrorTip="">
+                <nz-form-label class="label"
+                  >Domaine de la boutique</nz-form-label
+                >
+                <nz-input-group class="" style="margin-top: 0.5rem">
+                </nz-input-group>
+                <input
+                  nz-input
+                  class="form-input"
+                  type="text"
+                  value="user -wuxvy -dwtp5"
+                  readonly
+                /> </nz-form-control
+            ></nz-form-item>
+          </nz-col>
+        </nz-row>
+      </div>
+    </div>
+  </div>
+
+  <div class="status">
+    <h4>Etat de la boutique</h4>
+
+    <nz-radio-group>
+      <label class="radio" nz-radio nzValue="A">Maintenance</label>
+      <label class="radio" nz-radio nzValue="B">Publié</label>
+    </nz-radio-group>
+
+    <div class="faveIcon">
+      <h4>Logo</h4>
+      <span>Format : PNG, JPG, GIF</span>
+
+      <div class="downald">
+        <nz-upload
+          nzListType="picture-card"
+          [(nzFileList)]="fileLogoList"
+          [nzShowButton]="fileLogoList.length < 1"
+          [nzPreview]="handleLogoPreview"
+          [nzAccept]="'.jpg, .jpeg, .png'"
+          (nzChange)="handleLogoChange($event)"
+        >
+          <div>
+            <span
+              nz-icon
+              nzType="upload"
+              nzTheme="outline"
+              class="upload-icon"
+            ></span>
+          </div>
+        </nz-upload>
+        <nz-modal
+          [nzVisible]="previewLogoVisivile"
+          [nzContent]="modalContent"
+          [nzFooter]="null"
+          (nzOnCancel)="previewLogoVisivile = false"
+        >
+          <ng-template #modalContent>
+            <img [src]="previewFaviconImage" [ngStyle]="{ width: '100%' }" />
+          </ng-template>
+        </nz-modal>
+      </div>
+    </div>
+
+    <div class="faveIcon">
+      <h4>Favicon</h4>
+      <span>Format : PNG, JPG, GIF</span>
+
+      <div class="downald">
+        <nz-upload
+          nzListType="picture-card"
+          [(nzFileList)]="fileFaviconList"
+          [nzShowButton]="fileFaviconList.length < 1"
+          [nzPreview]="handleFaviconPreview"
+          [nzAccept]="'.jpg, .jpeg, .png'"
+          (nzChange)="handleFaviconChange($event)"
+        >
+          <div>
+            <span
+              nz-icon
+              nzType="upload"
+              nzTheme="outline"
+              class="upload-icon"
+            ></span>
+          </div>
+        </nz-upload>
+        <nz-modal
+          [nzVisible]="previewFaviconVisivile"
+          [nzContent]="modalContent"
+          [nzFooter]="null"
+          (nzOnCancel)="previewFaviconVisivile = false"
+        >
+          <ng-template #modalContent>
+            <img [src]="previewFaviconImage" [ngStyle]="{ width: '100%' }" />
+          </ng-template>
+        </nz-modal>
+      </div>
+    </div>
+
+    <div class="colorTheme">
+      <h4>Couleurs</h4>
+      <h3>Theme Claire</h3>
+      <br />
+
+      <div class="grid-cols-2">
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.DARK.dark_theme_error_color'"
+          [label]="'Couleur primaire'"
+          [selectedColor]="THEME.LIGHT.light_theme_main_color"
+        ></app-simple-color-picker>
+
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.DARK.dark_theme_error_color'"
+          [label]="'Couleur secondaire'"
+          [selectedColor]="THEME.LIGHT.light_theme_secondary_color"
+        ></app-simple-color-picker>
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.DARK.dark_theme_error_color'"
+          [label]="'Couleur tertiaire'"
+          [selectedColor]="THEME.LIGHT.light_theme_tertiarie_color"
+        ></app-simple-color-picker>
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.DARK.dark_theme_error_color'"
+          [label]="'Couleur d\'erreur'"
+          [selectedColor]="THEME.LIGHT.light_theme_error_color"
+        ></app-simple-color-picker>
+      </div>
+
+      <br />
+
+      <h3>Theme Sombre</h3>
+      <br />
+
+      <div class="grid-cols-2">
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.DARK.dark_theme_error_color'"
+          [label]="'Couleur primaire'"
+          [selectedColor]="THEME.DARK.dark_theme_main_color"
+        ></app-simple-color-picker>
+
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.DARK.dark_theme_error_color'"
+          [label]="'Couleur secondaire'"
+          [selectedColor]="THEME.DARK.dark_theme_secondary_color"
+        ></app-simple-color-picker>
+        <app-simple-color-picker
+          [label]="'Couleur tertiaire'"
+          [selectedColor]="THEME.DARK.dark_theme_tertiarie_color"
+        ></app-simple-color-picker>
+        <app-simple-color-picker
+          (onColorChange)="handleThemeColorChange($event)"
+          [key]="'THEME.DARK.dark_theme_error_color'"
+          [label]="'Couleur d\'erreur'"
+          [selectedColor]="THEME.DARK.dark_theme_error_color"
+        ></app-simple-color-picker>
+      </div>
+    </div>
+  </div>
+</form>
+
+<div class="flex jc-center mt-1 pt-1 items-end mb-1" style="padding-top: 1rem">
+  <button
+    nz-button
+    nzShape="round"
+    [disabled]="form.invalid || isLoading"
+    [nzLoading]="isLoading"
+    (click)="onSubmit()"
+  >
+    Crée ma boutique
+  </button>
+</div>
+
+
+
+
+import { Component } from '@angular/core';
+import {
+  FormGroup,
+  FormBuilder,
+  FormControl,
+  Validators,
+} from '@angular/forms';
+import { Router } from '@angular/router';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { NzNotificationService } from 'ng-zorro-antd/notification';
+import { NzUploadChangeParam, NzUploadFile } from 'ng-zorro-antd/upload';
+import { Observable, Observer } from 'rxjs';
+import { getBase64 } from 'src/app/helpers/base64.convertor';
+import { ModalService } from 'src/app/services/modal.service';
+import { ShopAccountService } from 'src/app/services/shop-account.service';
+import { API_RESPONSE_STATUS } from 'src/app/utils/enum';
+import { merchantRouteMap } from 'src/app/utils/merchantRouteMap';
+import { numericValidator } from 'src/app/utilss/validators';
+
+@Component({
+  selector: 'app-shop-create',
+  templateUrl: './shop-create.component.html',
+  styleUrls: ['./shop-create.component.scss'],
+})
+export class ShopCreateComponent {
+  loading = false;
+  isLoading: boolean = false;
+  avatarUrl?: string;
+
+  radioValue = 'A';
+
+  form!: FormGroup;
+  storeLinks = [];
+  socialLinks = [];
+  splashScreenImage: any;
+  faviconImage: any;
+  logoImage: any;
+  selectedAvatar: File | any;
+  selectedSplashScreen: File | any;
+  selectedIdentityPicture: File | any;
+  selectedFavicon: File | any;
+  selectedLogo: File | any;
+
+  fileList: NzUploadFile[] = [];
+
+  fileFaviconList: NzUploadFile[] = [];
+  fileLogoList: NzUploadFile[] = [];
+  previewFaviconImage: string | undefined = '';
+  previewFaviconVisivile = false;
+  previewLogoVisivile: boolean = false;
+
+  previewImage: string | undefined = '';
+  previewLogo: string | undefined = '';
+  previewVisible = false;
+
+  defaultSplashScreenSurfaceColor: string = '#e66465';
+  defaultSplashScreenTextColor: string = '#ffffff';
+
+  THEME: any = {
+    LIGHT: {
+      light_theme_main_color: '#ffffff',
+      light_theme_secondary_color: '#ff7c41',
+      light_theme_tertiarie_color: '#383440',
+      light_theme_error_color: '#af2709',
+    },
+    DARK: {
+      dark_theme_main_color: '#000000',
+      dark_theme_secondary_color: '#ffffff',
+      dark_theme_tertiarie_color: '#383440',
+      dark_theme_error_color: '#af2709',
+    },
+  };
+
+  constructor(
+    private msg: NzMessageService,
+    private _fb: FormBuilder,
+    private _service: ShopAccountService,
+    private _modal: ModalService,
+    private _router: Router,
+    private _notificationService: NzNotificationService
+  ) {
+    this.form = this._fb.group({
+      name: new FormControl('', [Validators.required]),
+      about: new FormControl(''),
+      email: new FormControl('', [Validators.email]),
+      phone: new FormControl('', [Validators.required, numericValidator()]),
+      currency: new FormControl('', []),
+      longitude: new FormControl('', []),
+      latitude: new FormControl('', []),
+      level: new FormControl('', []),
+      otherSalePlatform: new FormControl('', []),
+      category: new FormControl('', []),
+      usageType: new FormControl('', []),
+      splashColorText: new FormControl('', []),
+      copyRightText: new FormControl('(c) Neiba Technologies 2023', []),
+      splashColorSurface: new FormControl('', []),
+      lightPrimaryColorText: new FormControl('', []),
+      lightPrimaryColorSurface: new FormControl('', []),
+      lightSecondaryColorText: new FormControl('', []),
+      lightSecondaryColorSurface: new FormControl('', []),
+      lightTernaryColorText: new FormControl('', []),
+      lightTernaryColorSurface: new FormControl('', []),
+      lightErrorColorText: new FormControl('', []),
+      lightErrorColorSurface: new FormControl('', []),
+      darkPrimaryColorText: new FormControl('', []),
+      darkPrimaryColorSurface: new FormControl('', []),
+      darkSecondaryColorText: new FormControl('', []),
+      darkSecondaryColorSurface: new FormControl('', []),
+      darkTernaryColorText: new FormControl('', []),
+      darkTernaryColorSurface: new FormControl('', []),
+      darkErrorColorText: new FormControl('', []),
+      darkErrorColorSurface: new FormControl('', []),
+      maintenanceMode: new FormControl(false, []),
+    });
+  }
+
+  handlePreview = async (file: NzUploadFile): Promise<void> => {
+    if (!file.url && !file['preview']) {
+      file['preview'] = await getBase64(file.originFileObj!);
+    }
+    this.previewImage = file.url || file['preview'];
+    this.previewVisible = true;
+  };
+
+  handleImageChange(info: NzUploadChangeParam): void {
+    if (info.file) {
+      this.selectedSplashScreen = info.file.originFileObj as File;
+    }
+  }
+
+  handleLogoPreview = async (file: NzUploadFile): Promise<void> => {
+    if (!file.url && !file['preview']) {
+      file['preview'] = await getBase64(file.originFileObj!);
+    }
+    this.previewLogo = file.url || file['preview'];
+    this.previewLogoVisivile = true;
+  };
+
+  handleLogoChange(info: NzUploadChangeParam): void {
+    if (info.file) {
+      this.selectedLogo = info.file.originFileObj as File;
+    }
+  }
+  handleFaviconPreview = async (file: NzUploadFile): Promise<void> => {
+    if (!file.url && !file['preview']) {
+      file['preview'] = await getBase64(file.originFileObj!);
+    }
+    this.previewFaviconImage = file.url || file['preview'];
+    this.previewFaviconVisivile = true;
+  };
+
+  handleFaviconChange(info: NzUploadChangeParam): void {
+    if (info.file) {
+      this.selectedFavicon = info.file.originFileObj as File;
+    }
+  }
+
+  onSplashScreenBackgroundColorChange(event: any) {
+    this.defaultSplashScreenSurfaceColor = event.color;
+    this.form.get('splashColorSurface')?.patchValue(event.color);
+  }
+  onSplashScreenTextColorChange(event: any) {
+    this.defaultSplashScreenSurfaceColor = event.color;
+    this.form.get('splashColorText')?.patchValue(event.color);
+  }
+
+  handleThemeColorChange(event: any) {
+    const key = event.key;
+
+    const keyTHEME = key.split('.');
+    const themeKey = keyTHEME[1];
+    const propertyKey = keyTHEME[2];
+
+    if (
+      this.THEME.hasOwnProperty(themeKey) &&
+      this.THEME[themeKey].hasOwnProperty(propertyKey)
+    ) {
+      let currentTheme = this.THEME[themeKey][propertyKey];
+
+      this.THEME[themeKey][propertyKey] = event.color;
+    } else {
+      console.error('Invalid THEME key:', themeKey);
+    }
+  }
+
+  onSubmit() {
+    const formData = new FormData();
+    const formRaw = this.form.getRawValue();
+    formData.append('name', formRaw.name);
+
+    if (formRaw.about) {
+      formData.append('about', formRaw.about);
+    }
+
+    if (formRaw.email) {
+      formData.append('email', formRaw.email);
+    }
+
+    if (formRaw.phone) {
+      formData.append('phone', formRaw.phone);
+    }
+
+    if (formRaw.currency) {
+      formData.append('currency', formRaw.currency);
+    }
+    if (this.selectedSplashScreen) {
+      formData.append('splashScreenImage', this.selectedSplashScreen);
+    }
+
+    if (this.selectedFavicon) {
+      formData.append('faviconImage', this.selectedFavicon);
+    }
+
+    if (this.selectedLogo) {
+      formData.append('logoImage', this.selectedLogo);
+    }
+    if (formRaw.copyRightText) {
+      formData.append('copyRightText', formRaw.copyRightText);
+    }
+    if (formRaw.splashColorText) {
+      formData.append('splashColorText', formRaw.splashColorText);
+    }
+    if (formRaw.splashColorSurface) {
+      formData.append('splashColorSurface', formRaw.splashColorSurface);
+    }
+
+    formData.append(
+      'lightPrimaryColorText',
+      this.THEME.LIGHT.light_theme_main_color
+    );
+
+    formData.append(
+      'lightPrimaryColorSurface',
+      this.THEME.LIGHT.light_theme_main_color
+    );
+    formData.append(
+      'lightSecondaryColorText',
+      this.THEME.LIGHT.light_theme_secondary_color
+    );
+    formData.append(
+      'lightSecondaryColorSurface',
+      this.THEME.LIGHT.light_theme_secondary_color
+    );
+    formData.append(
+      'lightTernaryColorText',
+      this.THEME.LIGHT.light_theme_tertiarie_color
+    );
+    formData.append(
+      'lightTernaryColorSurface',
+      this.THEME.LIGHT.light_theme_tertiarie_color
+    );
+    formData.append(
+      'lightErrorColorText',
+      this.THEME.LIGHT.light_theme_error_color
+    );
+
+    formData.append(
+      'darkPrimaryColorText',
+      this.THEME.DARK.dark_theme_main_color
+    );
+
+    formData.append(
+      'darkSecondaryColorText',
+      this.THEME.DARK.dark_theme_secondary_color
+    );
+
+    formData.append(
+      'darkTernaryColorText',
+      this.THEME.DARK.dark_theme_tertiarie_color
+    );
+    formData.append(
+      'darkTernaryColorSurface',
+      this.THEME.DARK.dark_theme_tertiarie_color
+    );
+    formData.append(
+      'lightErrorColorText',
+      this.THEME.DARK.dark_theme_error_color
+    );
+    this.isLoading = true;
+    this._service.create(formData).subscribe({
+      next: (response: any) => {
+        if (
+          response.statusCode === API_RESPONSE_STATUS.SUCCESS ||
+          response.statusCode === API_RESPONSE_STATUS.SUCCESS_2000
+        ) {
+          this.displaySuccessModal();
+        } else {
+          this._notificationService.error('Erreur', response.statusMessage);
+          this.isLoading = false;
+        }
+      },
+      error: (error: any) => {
+        this._notificationService.error(
+          'Erreur',
+          'Une erreur est survenue lors de la création de votre boutique'
+        );
+        this.isLoading = false;
+      },
+    });
+  }
+
+  displaySuccessModal() {
+    this._modal.successShopCreation().subscribe((response) => {
+      if (response.continue) {
+        this._router.navigate([merchantRouteMap.dashboard]);
+      }
+    });
+  }
+
+  goDashboard() {
+    this._router.navigate([merchantRouteMap.dashboard]);
+  }
+}

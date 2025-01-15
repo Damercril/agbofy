@@ -1,0 +1,97 @@
+<app-simple-back-navigation
+  [haveIconText]="true"
+  [IconText]="'Details de la commande'"
+></app-simple-back-navigation>
+
+<div class="d-flex flex items-end jc-end gap-1rem mb-1">
+  <button
+    nz-button
+    nzType="primary"
+    class="primary-btn-accept"
+    (click)="onChangeStatus()"
+    nzDanger
+    *ngIf="!showAssignBtn()"
+  >
+    Accepter/Annuler la commande
+  </button>
+  <button
+    nz-button
+    nzType="primary"
+    class="primary-btn"
+    (click)="onSelectDeliveryMan()"
+    *ngIf="showAssignBtn()"
+  >
+    Assigner à un livreur
+  </button>
+</div>
+<div class="p-1">
+  <nz-row [nzGutter]="24">
+    <nz-col nzXs="24" nzMd="16" class="bg-white p-1">
+      <div class="bg-white radius-base">
+        <app-order-article-item
+          *ngFor="let item of order.articlesCartList"
+          [articleDetails]="item"
+        ></app-order-article-item>
+      </div>
+    </nz-col>
+    <nz-col [nzXs]="24" nzMd="8">
+      <div class="bg-white radius-base p-1">
+        <div class="order-data flex flex-col gap-1rem mb-1">
+          <div class="title">Information sur la commande</div>
+          <div class="item font-bold">Commande #{{ order.id.slice(0, 5) }}</div>
+          <div class="item flex gap-1rem items-center">
+            <span>Mode de paiement:</span>
+            <span class="font-bold">{{ order.paymentMethode }}</span>
+          </div>
+          <div class="item flex gap-1rem items-center">
+            <span>Total des articles:</span>
+            <span class="font-bold">
+              {{
+                orderTotal() | currency : "" : "symbol-narrow" : "1.0-0"
+              }}</span
+            >
+          </div>
+          <div class="item flex gap-1rem items-center">
+            <nz-tag [nzColor]="(order.status | orderStatus).color">{{
+              (order.status | orderStatus).label
+            }}</nz-tag>
+          </div>
+        </div>
+
+        <div class="order-data flex flex-col gap-1rem mb-1">
+          <div class="title">Information sur le client</div>
+          <div class="item flex gap-1rem items-center">
+            <span>Nom:</span>
+            <span class="font-bold"
+              >{{ order.client.lastName }} {{ order.client.firstName }}</span
+            >
+          </div>
+          <div class="item flex gap-1rem items-center">
+            <span>Contact:</span>
+            <span class="font-bold">{{ order.client.phone }}</span>
+          </div>
+        </div>
+
+        <div class="order-data flex flex-col gap-1rem mb-1">
+          <div class="title">Livreur</div>
+          <div class="item flex gap-1rem items-center">
+            <span>Nom:</span>
+            <span
+              class="font-bold"
+              *ngIf="order.deliveryMan && order.deliveryMan.lastName"
+              >{{ order.deliveryMan.lastName }}</span
+            >
+          </div>
+          <div class="item flex gap-1rem items-center">
+            <span>Contact:</span>
+            <span
+              class="font-bold"
+              *ngIf="order.deliveryMan && order.deliveryMan.phone"
+              >{{ order.deliveryMan.phone }}</span
+            >
+          </div>
+        </div>
+      </div>
+    </nz-col>
+  </nz-row>
+</div>

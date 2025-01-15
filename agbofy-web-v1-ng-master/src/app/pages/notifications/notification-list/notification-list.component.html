@@ -1,0 +1,41 @@
+<app-top-navigation-ui></app-top-navigation-ui>
+
+<div class="card mt-2">
+  <nz-table
+    #basicTable
+    [nzData]="notifications"
+    [nzLoading]="isLoading"
+    #columnTable
+    [nzShowPagination]="false"
+  >
+    <thead>
+      <tr>
+        <th *ngFor="let item of colums" [nzWidth]="item.width">
+          {{ item.label }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of basicTable.data">
+        <td>{{ data.event | notificationEvent }}</td>
+        <td>{{ data.title }}</td>
+        <td>{{ data.senderClient.phone }}</td>
+        <td>{{ data.createdAt | date }}</td>
+      </tr>
+    </tbody>
+  </nz-table>
+  <nz-col [nzFlex]="1" [nzXs]="24" class="pagination-link">
+    <nz-pagination
+      (nzPageIndexChange)="onPageIndexChange($event)"
+      (nzPageSizeChange)="onPageSizeChange($event)"
+      [nzPageIndex]="pageIndex"
+      [nzPageSizeOptions]="pageSizeOptions"
+      [nzPageSize]="pageSize"
+      [nzResponsive]="true"
+      [nzSize]="'small'"
+      [nzTotal]="total"
+      class="weni-float-right"
+      nzShowSizeChanger
+    ></nz-pagination>
+  </nz-col>
+</div>

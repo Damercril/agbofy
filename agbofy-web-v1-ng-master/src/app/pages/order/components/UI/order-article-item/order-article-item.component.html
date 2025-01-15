@@ -1,0 +1,26 @@
+<nz-row class="border-b">
+  <nz-col [nzMd]="16" [nzXs]="24">
+    <div class="flex gap-1rem">
+      <div
+        class="image"
+        [ngStyle]="{
+          'background-image': 'url(' + articleDetails.articleImage[0] + ')'
+        }"
+      ></div>
+      <div>
+        <b class="cursor-pointer" (click)="goDetails()">{{
+          articleDetails.articleName.fr
+        }}</b>
+        <p>{{ articleDetails.price }} x {{ articleDetails.quantity }}</p>
+      </div>
+    </div>
+  </nz-col>
+  <nz-col [nzMd]="8" [nzXs]="24" class="flex items-center jc-center">
+    <div class="flex items-center jc-center h-100 amount">
+      {{
+        articleDetails.price * articleDetails.quantity
+          | currency : "" : "symbol-narrow" : "1.0-0"
+      }}
+    </div>
+  </nz-col>
+</nz-row>

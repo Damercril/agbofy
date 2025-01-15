@@ -1,0 +1,99 @@
+
+
+.loginUi{
+    // position: relative;
+    background-image: url(/assets/images/shop4.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: #f6f2eb;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contentLogin{
+    width: auto;
+    background-color: white;
+    border-radius: 20px;
+    // position: absolute;
+    // top: 50%;
+    // left: 50%;
+    // transform: translate(-50%,-50%);
+    padding: 30px 30px;
+    margin: 20px;
+    text-align: center;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+
+    .title{
+        font-weight: bold;
+        font-size: 25px;
+    }
+
+    .subtitle{
+        font-size: 18px;
+    }
+
+}
+
+
+.inputs{
+    border-radius: 5px;
+    width: 100%;
+}
+
+
+.formGroup{
+    margin-top: 2em;
+}
+
+
+.login-form {
+    max-width: 500px;
+    margin: 0 auto;
+    
+  }
+
+  .login-form-margin {
+    margin-bottom: 16px;
+}
+
+
+    .register{
+        color: black;
+    }
+     .register:hover{
+        color:#FF7C41;
+    }
+
+  .login-form-forgot {
+    float: left;
+    color: black;
+  }
+  .login-form-forgot:hover{
+    color:#FF7C41;
+}
+
+  .login-form-button {
+    width: 100%;
+    background-color:#FF7C41;
+    border: none;
+    border-radius: 10px;
+  }
+
+  .comptes{
+    width: 100%;
+    margin-top: 1em;
+    background-color:white;
+    border: 1px solid #FF7C41;
+    color: #FF7C41;
+    border-radius: 10px;
+  }
+
+
+
+  .d-flex{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+  }

@@ -1,0 +1,64 @@
+<div class="main">
+  <nz-table
+    #columnTable
+    [nzData]="listOfData"
+    [nzScroll]="{ x: '1100px' }"
+    [nzShowPagination]="false"
+    [nzLoading]="isLoading"
+  >
+    <thead>
+      <tr>
+        @for (item of colums; track $index) {
+        <th nzLeft nzWidth="120px">
+          {{ item.label }}
+        </th>
+        }
+
+        <th nzWidth="100px">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (data of columnTable.data; track $index) {
+      <tr>
+        <td nzLeft>
+          <div>
+            <div>{{ data.client.firstName }} {{ data.client.lastName }}</div>
+
+            <div>{{ data.client.phone }}</div>
+          </div>
+        </td>
+
+        <td>{{ data.paymentMethode }}</td>
+        <td>{{ data.cityName.fr }}</td>
+        <td>{{ data.articleCartIds.length }}</td>
+        <td>
+          <nz-tag [nzColor]="(data.status | orderStatus).color">{{
+            (data.status | orderStatus).label
+          }}</nz-tag>
+        </td>
+
+        <td>
+          <div class="flex gap-1rem">
+            <div class="icon-container" (click)="onDetails(data.id)">
+              <span nz-icon nzType="eye" nzTheme="outline" class="icon"></span>
+            </div>
+          </div>
+        </td>
+      </tr>
+      }
+    </tbody> </nz-table
+  ><nz-col [nzFlex]="1" [nzXs]="24" class="pagination-link">
+    <nz-pagination
+      (nzPageIndexChange)="onPageIndexChange($event)"
+      (nzPageSizeChange)="onPageSizeChange($event)"
+      [nzPageIndex]="pageIndex"
+      [nzPageSizeOptions]="pageSizeOptions"
+      [nzPageSize]="pageSize"
+      [nzResponsive]="true"
+      [nzSize]="'small'"
+      [nzTotal]="total"
+      class="weni-float-right"
+      nzShowSizeChanger
+    ></nz-pagination>
+  </nz-col>
+</div>

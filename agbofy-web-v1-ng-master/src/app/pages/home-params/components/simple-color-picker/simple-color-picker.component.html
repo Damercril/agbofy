@@ -1,0 +1,21 @@
+<div class="flex flex-col gap-1rem">
+  <label>{{ label }}</label>
+  <div class="flex jc-center items-center gap-1rem cursor-pointer">
+    <div
+      [style.background]="selectedColor"
+      class="previewCircle"
+      (click)="colorPicker.click()"
+    ></div>
+    <!-- <div class="cursor-pointer color_code" >
+      {{ selectedColor }}
+    </div> -->
+  </div>
+</div>
+
+<input
+  [(colorPicker)]="selectedColor"
+  [style.background]="selectedColor"
+  style="visibility: hidden"
+  (colorPickerChange)="saveColor($event)"
+  #colorPicker
+/>

@@ -1,0 +1,22 @@
+<div>
+  <p class="p-2">
+    Cliquez sur le bouton <strong>confirmer</strong> pour vous connecter au
+    compte de la boutique.
+  </p>
+
+  <div class="border-top">
+    <div class="footer flex jc-between">
+      <button nz-button nzShape="round" (click)="onCancel()">Annuler</button>
+      <button
+        nz-button
+        nzType="primary"
+        nzShape="round"
+        (click)="onSubmit()"
+        nzType="primary"
+        class="primary-btn"
+      >
+        Confirmer
+      </button>
+    </div>
+  </div>
+</div>

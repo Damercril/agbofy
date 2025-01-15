@@ -1,0 +1,137 @@
+<nz-layout>
+  <nz-sider
+    nzCollapsible
+    [(nzCollapsed)]="isCollapsed"
+    [nzTrigger]="null"
+    [nzCollapsed]="isOpenNavbar"
+    nzBreakpoint="md"
+    nzTheme="light"
+    nzWidth="260px"
+    [nzCollapsedWidth]="0"
+    class="slider-content"
+  >
+    <div class="slides">
+      <div class="adminUserConnect flex jc-between gap-1rem items-center w-100">
+        <div
+          class="shop-logo"
+          [ngStyle]="{
+            'background-image': 'url(' + pictureUrl + ')'
+          }"
+        ></div>
+
+        <div class="nameDesc">
+          <span class="shopName">{{ shop.name.fr }}</span>
+          <span class="agbofyName">by Agbofy</span>
+        </div>
+      </div>
+
+      <div class="side-links-container flex flex-col gap-0 height-inherit">
+        <app-menu-item
+          *ngFor="let menu of MENU_LINKS"
+          [isActive]="menu.isActive"
+          [id]="menu.id"
+          [link]="menu.link"
+          [icon]="menu.icon"
+          [title]="menu.title"
+          (provideActiveLink)="handleMenuChange($event)"
+        ></app-menu-item>
+      </div>
+
+      <ng-container *ngIf="!haveActiveSubscription()">
+        <div class="Subscribe">
+          <img src="/assets/images/design.svg" alt="" />
+          <div class="text">
+            <span class="one">Aucune souscription</span> <br />
+            <span class="two">Essaie</span> <br />
+            <span class="three">Expire -</span> <br />
+          </div>
+          <button
+            class="btns"
+            nz-button
+            nzType="primary"
+            (click)="goSubscription()"
+          >
+            Nos plans
+          </button>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="haveActiveSubscription()">
+        <div class="Subscribe">
+          <img src="/assets/images/design.svg" alt="" />
+          <div class="text">
+            <span class="one">Souscription active</span> <br />
+          </div>
+          <button
+            class="btns"
+            nz-button
+            nzType="primary"
+            (click)="publishApp()"
+          >
+            Publier mon application
+          </button>
+        </div>
+      </ng-container>
+    </div>
+  </nz-sider>
+  <nz-layout>
+    <nz-content class="content-container">
+      <div class="topbar">
+        <div>
+          <ng-container *ngIf="!isOpenNavbar">
+            <i
+              class="trigger"
+              nz-icon
+              [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'"
+              (click)="isCollapsed = !isCollapsed"
+            ></i>
+          </ng-container>
+        </div>
+
+        <div class="goupBtn">
+          <div class="buy_icon" (click)="goToShopSelection()">
+            <span nz-icon nzType="swap" nzTheme="outline"></span>
+          </div>
+
+          <div
+            class="connected_user"
+            nz-dropdown
+            nzTrigger="click"
+            [nzDropdownMenu]="menu"
+            [ngStyle]="{
+              'background-image': 'url(' + pictureUrl + ')'
+            }"
+          ></div>
+        </div>
+      </div>
+
+      <div class="content-page">
+        <ng-container *ngIf="isPageChange">
+          <div class="loader">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <!-- <nz-spin [nzSize]="'large'"></nz-spin>
+          <p class="loading-text">Chargement des données...</p> -->
+        </ng-container>
+        <ng-container *ngIf="!isPageChange">
+          <nz-breadcrumb
+            class="uppercase margin-bottom-4"
+            nzAutoGenerate
+            nzSeparator="/"
+          ></nz-breadcrumb>
+          <router-outlet></router-outlet
+        ></ng-container>
+      </div>
+    </nz-content>
+  </nz-layout> </nz-layout
+><nz-dropdown-menu #menu="nzDropdownMenu">
+  <ul nz-menu nzSelectable>
+    <li nz-menu-item (click)="goProfileMerchand()">Profil Marchand</li>
+    <li nz-menu-item (click)="goSetting()">Paramètres</li>
+    <li nz-menu-item nzDanger (click)="goLogout()">Me déconnecter</li>
+  </ul>
+</nz-dropdown-menu>

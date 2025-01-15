@@ -1,0 +1,19 @@
+<main>
+  <h4 class="text-center">Choisissez une boutique</h4>
+  <ng-container *ngIf="!isLoading">
+    <div class="grid-cols-4">
+      <app-add-button (onCreate)="goCreateShop()"></app-add-button>
+      <app-shop-item
+        (handleActiveShop)="onActiveShop($event)"
+        *ngFor="let item of listOfData"
+        [shopData]="item"
+      ></app-shop-item>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="isLoading">
+    <div class="card flex flex-col gap-1rem items-center jc-center p-5">
+      <p class="fetching">{{ fetchingText }}</p>
+      <div id="loader"></div>
+    </div>
+  </ng-container>
+</main>

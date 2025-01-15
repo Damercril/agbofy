@@ -1,0 +1,100 @@
+::ng-deep {
+  .ant-upload-select {
+    height: 100px !important;
+    width: 100px !important;
+    border-radius: 5px !important;
+    background-color: white;
+    border: 1px dashed #ff7c41 !important;
+  }
+
+  .ant-select-selector {
+    border-radius: 24px !important;
+    border: 1px solid rgba(0, 0, 0, 0.15) !important;
+
+    background: #fff !important;
+  }
+}
+
+.form-input {
+  border-radius: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: #fff;
+}
+label {
+  color: #383440 !important;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.actionsBtn {
+  margin-top: 13em;
+  width: 25em;
+  height: auto;
+  margin: 0 auto;
+  background-color: white;
+  border-radius: 30px;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+}
+
+.upload-image {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.next {
+  padding: 15px 25px;
+  width: 10em;
+  height: 4em;
+  border-radius: 25px;
+  background: #fff;
+  border: none;
+  outline: none;
+  font-size: 18px;
+}
+.send {
+  padding: 15px;
+  width: 10em;
+  height: 3em;
+  border-radius: 25px;
+  background: #ff7c41;
+  border: none;
+  outline: none;
+  font-size: 18px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.font-bold {
+  font-weight: bold;
+}
+
+@media only screen and (max-width: 768px) {
+  .form-content {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    border-radius: 24px;
+
+    width: 100%;
+    .upload-avatar {
+      width: 100%;
+      .upload-area {
+        flex: 1;
+      }
+    }
+
+    .form-inputs {
+    }
+  }
+
+  .groupBtn {
+    width: 20em;
+  }
+}

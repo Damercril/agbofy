@@ -1,0 +1,23 @@
+<div class="listCard">
+  <app-grid-ui-item
+    *ngFor="let item of listOfData"
+    [data]="item"
+  ></app-grid-ui-item>
+</div>
+
+<nz-row nzGutter="24">
+  <nz-col [nzFlex]="1" [nzMd]="24" [nzXs]="24" class="pagination-link">
+    <nz-pagination
+      (nzPageIndexChange)="onPageIndexChange($event)"
+      (nzPageSizeChange)="onPageSizeChange($event)"
+      [nzPageIndex]="pageIndex"
+      [nzPageSizeOptions]="pageSizeOptions"
+      [nzPageSize]="pageSize"
+      [nzResponsive]="true"
+      [nzSize]="'small'"
+      [nzTotal]="total"
+      class="weni-float-right"
+      nzShowSizeChanger
+    ></nz-pagination>
+  </nz-col>
+</nz-row>

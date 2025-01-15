@@ -1,0 +1,33 @@
+<nz-layout>
+  <nz-layout class="main-bg-image">
+    <nz-content class="content-container">
+      <div class="topbar">
+        <div
+          class="profile_pic"
+          nz-dropdown
+          nzTrigger="click"
+          [nzDropdownMenu]="menu"
+          [ngStyle]="{
+            'background-image': 'url(' + pictureUrl + ')'
+          }"
+        ></div>
+      </div>
+
+      <div class="content-page">
+        <nz-breadcrumb
+          class="uppercase margin-bottom-4"
+          nzAutoGenerate
+          nzSeparator="/"
+        ></nz-breadcrumb>
+        <router-outlet></router-outlet>
+      </div>
+    </nz-content>
+  </nz-layout>
+</nz-layout>
+
+<nz-dropdown-menu #menu="nzDropdownMenu">
+  <ul nz-menu nzSelectable>
+    <li nz-menu-item (click)="goProfile()">Mon Profil</li>
+    <li nz-menu-item nzDanger (click)="goLogout()">Me déconnecter</li>
+  </ul>
+</nz-dropdown-menu>

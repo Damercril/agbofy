@@ -1,0 +1,186 @@
+// @import url("./theme.less");
+
+:root {
+  //   --body-background: @body-background;
+  --primary-color: @primary-color;
+  --border-radius-base: 5px;
+  //   --green-color: @success-color;
+  //   --danger-color: @danger-color;
+  //   --yellow-color: @yellow-base;
+  //   --modal-header-bg: @modal-header-bg;
+}
+
+html,
+body {
+  font-family: "Roboto", sans-serif;
+}
+
+.card {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 24px;
+  background-color: #fff;
+}
+
+.border-top {
+  border-top: 1px solid #f2f2f2;
+}
+
+nz-form-control {
+  width: 100%;
+}
+.ant-select {
+  width: 100%;
+}
+
+nz-select-top-control {
+  border-radius: var(--input-border-radius-base) !important;
+}
+
+.ant-input {
+  border-radius: var(--input-border-radius-base);
+  padding: 0.5rem;
+}
+
+.rounded-normal {
+  border-radius: var(--border-radius-base);
+}
+
+nz-form-item {
+  margin-bottom: 1rem;
+}
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.gap-1rem {
+  gap: 1rem;
+}
+.p-0 {
+  padding: 0.5rem;
+}
+.pl-0 {
+  padding: 0.5rem;
+}
+
+.ml-4 {
+  margin-left: 5.5em;
+}
+.pr-0 {
+  padding: 0.5rem;
+}
+.filAriane {
+  margin: 1em 10px;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.height-inherit {
+  height: inherit;
+}
+.p-1 {
+  padding: 1rem !important;
+}
+
+.pagination-link {
+  margin-top: 1rem;
+
+  float: right;
+}
+.p-3 {
+  padding: 3rem;
+}
+
+.gap-0 {
+  gap: 0.5rem;
+}
+
+.mt-2 {
+  margin-top: 2rem;
+}
+.mt-3 {
+  margin-top: 3rem;
+}
+.mb-1 {
+  margin-bottom: 1rem;
+}
+.mb-2 {
+  margin-bottom: 2rem;
+}
+.mb-3 {
+  margin-bottom: 3rem;
+}
+.jc-start {
+  justify-content: flex-start;
+}
+.jc-between {
+  justify-content: space-between;
+}
+.jc-center {
+  justify-content: center;
+}
+
+.jc-around {
+  justify-content: space-around;
+}
+
+.jc-end {
+  justify-content: flex-end;
+}
+
+.grid-cols-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 1rem;
+}
+.grid-cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 1rem;
+}
+.grid-cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 1rem;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.h-100 {
+  height: 100%;
+}
+
+.text-white {
+  color: #fff;
+}
+
+@media (max-width: 372px) {
+  .ml-4 {
+    margin-left: 6.5em;
+  }
+}
+@media (max-width: 306px) {
+  .ml-4 {
+    margin-left: 4.5em;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .grid-cols-4 {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    grid-gap: 1rem;
+  }
+}

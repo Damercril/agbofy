@@ -1,0 +1,360 @@
+::ng-deep {
+  .ant-upload {
+    border: 1px dashed #ff7c41 !important;
+  }
+
+  .ant-upload-picture-card-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .ant-select-selector {
+    border-radius: 5px !important;
+    border: 1px solid rgba(0, 0, 0, 0.15) !important;
+
+    background: #fff8f4 !important;
+  }
+}
+
+.form-input {
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+
+  background: #fff8f4;
+}
+
+.uplud {
+  margin: auto;
+}
+
+.contentParams {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 30px;
+}
+
+.contentModif {
+  grid-column: 1/3;
+}
+
+.config {
+  width: 100%;
+  height: auto;
+  padding: 20px;
+  background-color: white;
+
+  border-radius: 20px;
+
+  h4 {
+    color: #000;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 1em;
+  }
+}
+.splashColor {
+  display: flex;
+  justify-content: space-between;
+}
+
+.changeColor {
+  h5 {
+    color: #383440;
+    font-size: 18px;
+    font-weight: 500;
+  }
+}
+.textColor {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1.5em;
+
+  .rondeCOlor {
+    width: 3em;
+    height: 3em;
+    border-radius: 50%;
+    background: rgba(255, 124, 65, 1);
+  }
+  .black {
+    background-color: black !important;
+  }
+
+  input {
+    width: auto;
+    height: 44px;
+    border-radius: 14px;
+    outline: none;
+    font-weight: bold;
+    color: #17131d;
+    font-size: 20px;
+    padding: 0px 15px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: #fffaf7;
+  }
+}
+
+:host ::ng-deep .avatar-uploader > .ant-upload {
+  width: 209px;
+  height: 200px;
+  background-color: white;
+  border-radius: 8px;
+  border: 3px dashed #ff7c41;
+}
+
+.changeInfo {
+  margin-top: 2em;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5em;
+}
+
+.formGroup label {
+  color: #383440;
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.select {
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 20px;
+}
+
+.formGroup select {
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  color: #17131d;
+  padding: 0px 15px;
+  height: 50px;
+  font-size: 18px;
+  width: 20em;
+  outline: none;
+  font-weight: 400;
+  background: #fffaf7;
+}
+
+.formGroup textarea {
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  color: #17131d;
+  padding: 0px 15px;
+  font-size: 18px;
+  outline: none;
+  font-weight: 400;
+  background: #fffaf7;
+}
+
+// code CSS pour le statut
+
+.status {
+  width: 100%;
+
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 20px;
+
+  h4 {
+    color: #000;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 1em;
+  }
+}
+
+.radio {
+  font-size: 20px;
+  color: #383440;
+  font-weight: 400;
+}
+
+.faveIcon {
+  margin-top: 2em;
+
+  h4 {
+    color: #000;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: -0.1em;
+  }
+  span {
+    color: rgba(56, 52, 64, 0.65);
+    font-size: 14px;
+    font-weight: 400;
+  }
+}
+
+.downald {
+  margin-top: 2em;
+  display: flex;
+  justify-content: space-between;
+}
+
+:host ::ng-deep .avatar-uploader2 > .ant-upload {
+  width: 100px;
+  height: 100px;
+  background-color: white;
+  border-radius: 8px;
+  border: 3px dashed #ff7c41;
+}
+
+.miniImg {
+  width: 60px;
+  height: 60px;
+}
+
+.colorTheme {
+  margin-top: 1em;
+
+  h4 {
+    color: #000;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  h3 {
+    color: #383440;
+    font-size: 18px;
+    font-weight: 500;
+  }
+}
+
+.colorsGroup {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 1em;
+}
+
+.colorPri {
+  p {
+    color: #403634;
+    font-size: 16px;
+    font-weight: 500;
+  }
+}
+
+.flexible {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  .coloROnde {
+    width: 2em;
+    height: 2em;
+    background-color: #ff7c41;
+    border-radius: 50%;
+  }
+
+  span {
+    color: #17131d;
+    font-size: 20px;
+    font-weight: 500;
+  }
+}
+
+.colorPri:nth-child(2) {
+  .flexible {
+    .coloROnde {
+      background-color: #6649ed;
+    }
+  }
+}
+
+.tertiare {
+  background-color: #131637 !important;
+}
+.error {
+  background-color: #ff0099 !important;
+}
+.sombrePri {
+  background-color: #1f93ff !important;
+}
+.sombreSec {
+  background-color: #c9beff !important;
+}
+.sombreTer {
+  background-color: #d5ab15 !important;
+}
+.sombreErr {
+  background-color: #23dcd1 !important;
+}
+
+// le responsive de la partie config
+
+@media (max-width: 1320px) {
+  .splashColor {
+    display: block;
+  }
+
+  .select {
+    display: block !important;
+    justify-content: space-between !important;
+    gap: 20px;
+  }
+
+  .formGroup select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 992px) {
+  .contentParams {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .config {
+    width: 100%;
+  }
+
+  .status {
+    width: 100%;
+
+    height: 100%;
+  }
+
+  .textColor {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.5em;
+
+    .rondeCOlor {
+      width: 3em;
+      height: 3em;
+      border-radius: 50%;
+      background: rgba(255, 124, 65, 1);
+    }
+    .black {
+      background-color: black !important;
+    }
+
+    input {
+      width: 11em;
+      height: 44px;
+      border-radius: 14px;
+      outline: none;
+      font-weight: bold;
+      color: #17131d;
+      font-size: 20px;
+      padding: 0px 15px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      background: #fffaf7;
+    }
+  }
+}
+
+.upload-icon {
+  font-size: 40px;
+  color: #ff7c41;
+}
+
+.rounded-sm {
+  border-radius: 15px !important;
+}

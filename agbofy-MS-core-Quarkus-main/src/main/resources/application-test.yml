@@ -1,0 +1,67 @@
+agbofy_home: /root/agbofy
+
+quarkus:
+  log:
+    file:
+      path: ${agbofy_home}/logs/trace.log
+  #HTTP
+  http:
+    host: 0.0.0.0
+    port: 9087
+    access-log:
+      log-directory: ${agbofy_home}/logs/
+    cors:
+      ~: true
+      origins: "*"
+      methods: "*"
+      headers: "*"
+      exposed-headers: "*"
+  mailer:
+    #auth-methods: DIGEST-MD5 CRAM-SHA256 CRAM-SHA1 CRAM-MD5 PLAIN LOGIN
+    from: contact@neiba-technologies.com
+    # The SMTP host
+    host: smtp-relay.brevo.com
+    # The SMTP port
+    port: 587
+    start-tls: REQUIRED
+    # If the SMTP connection requires SSL/TLS
+    #  ssl: true
+    # Your username
+    username: contact@neiba-technologies.com
+    # Your password
+    password: Y43p1GIFE2DBMCQh
+    # By default, in dev mode, the mailer is a mock. This disables the mock and use the configured mailer.
+    mock: false
+greeting:
+  message: "hello dev"
+app:
+  name: AGBOFY
+  version: 1.0.0
+  fire_base_config_file: "${agbofy_home}/agbofy-e97b0-firebase-adminsdk-qveoa-ebc3547381.json"
+  base_assets_folder: "${agbofy_home}/static/"
+  slack_token: ""
+  security:
+    token:
+      duration_auth: 7200
+      duration_confirm: 7200
+  external-app:
+    base_api_link: "https://www.agbofy.com/api/v1/"
+    version: 24
+    token: "w97PNmCe02vMKfPbmpil5cCxaSg"
+  api:
+    base_link: https://agbofy-api.poc-demo.com/
+    version: 1.0.0
+  dashboard:
+    base_link: https://agbofy.poc-demo.com/
+    version: 1.0.0
+  cloudinary:
+    folder: "agbofy/dev"
+  rethink-db:
+    name: agbofy
+    address: localhost
+    port: 28015
+    user: admin
+    password: ""
+  zip-code-stack-config:
+    keys: 01H6H3FX5S0AH97251HV74KWVA
+    link: https://api.zipcodestack.com/v1/search?country=fr
